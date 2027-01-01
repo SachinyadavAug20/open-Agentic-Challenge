@@ -1,8 +1,8 @@
 import dagre from "dagre";
 import type { AgentDagEdge, AgentDagNode } from "../types/dag";
 
-const NODE_WIDTH = 240;
-const NODE_HEIGHT = 96;
+const NODE_WIDTH = 256;
+const NODE_HEIGHT = 136;
 
 /**
  * Deterministically computes (x, y) coordinates for DAG nodes using dagre
@@ -15,7 +15,7 @@ export function layoutDagNodes(
 ): AgentDagNode[] {
   const graph = new dagre.graphlib.Graph();
   graph.setDefaultEdgeLabel(() => ({}));
-  graph.setGraph({ rankdir: direction, nodesep: 48, ranksep: 90 });
+  graph.setGraph({ rankdir: direction, nodesep: 52, ranksep: 88 });
 
   for (const node of nodes) {
     graph.setNode(node.id, { width: NODE_WIDTH, height: NODE_HEIGHT });

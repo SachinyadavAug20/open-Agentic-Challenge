@@ -176,8 +176,11 @@ export function useDagWorkspace() {
         target: e.target,
         label: e.label,
         animated: isRunning,
-        style: { stroke: "#db2777", strokeWidth: 2 },
-        labelStyle: { fill: "#e4e4e7", fontSize: 10 },
+        style: { stroke: isRunning ? "#10b981" : "#475569", strokeWidth: isRunning ? 2.2 : 1.75 },
+        labelStyle: { fill: "#cbd5e1", fontSize: 10, fontWeight: 500 },
+        labelBgStyle: { fill: "#12151c", fillOpacity: 0.9 },
+        labelBgPadding: [4, 2] as [number, number],
+        labelBgBorderRadius: 4,
       })),
     [activeDag.edges, isRunning]
   );

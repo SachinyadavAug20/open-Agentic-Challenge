@@ -38,6 +38,7 @@ interface BottomDockProps {
     error?: string;
   };
   onSelectNode?: (nodeId: string | null) => void;
+  onRun?: () => void;
 }
 
 export function BottomDock({
@@ -59,6 +60,7 @@ export function BottomDock({
   onDownloadHtml,
   onImportRunHistory,
   onSelectNode,
+  onRun,
 }: BottomDockProps) {
   const [heightPx, setHeightPx] = useState(224);
   const [collapsed, setCollapsed] = useState(
@@ -101,29 +103,31 @@ export function BottomDock({
   return (
     <div
       style={collapsed ? undefined : { height: `min(${heightPx}px, 45dvh)` }}
-      className="border-t-2 border-zinc-700 bg-[#18181b] flex flex-col shrink-0 min-h-0"
+      className="border-t border-[#202635] bg-[#12151c] flex flex-col shrink-0 min-h-0"
     >
       {/* Draggable resize handle (pointer events support touch and mouse) */}
       {!collapsed && (
         <div
           onPointerDown={handleResizeStart}
-          className="h-3 sm:h-2 bg-[#121215] hover:bg-purple-600/50 cursor-row-resize flex items-center justify-center border-b border-zinc-800 transition-colors touch-none select-none"
+          className="h-3 sm:h-2 bg-[#0e1118] hover:bg-emerald-500/25 cursor-row-resize flex items-center justify-center border-b border-[#1b202d] transition-colors touch-none select-none"
           title="Drag to resize panel"
           role="separator"
           aria-orientation="horizontal"
           aria-label="Resize bottom panel"
         >
-          <GripHorizontal className="w-4 h-3 text-zinc-500" />
+          <GripHorizontal className="w-4 h-3 text-zinc-600" />
         </div>
       )}
 
-      <div className="px-2.5 sm:px-4 py-1.5 border-b border-zinc-700 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3 sm:gap-5 text-[11px] sm:text-xs overflow-x-auto min-w-0 flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="px-3 sm:px-4 border-b border-[#202635] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-4 sm:gap-6 text-[11px] sm:text-xs overflow-x-auto min-w-0 flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             type="button"
             onClick={() => selectTab("runs")}
-            className={`shrink-0 whitespace-nowrap font-semibold cursor-pointer transition-colors ${
-              activeTab === "runs" ? "text-lime-400" : "text-zinc-400 hover:text-zinc-200"
+            className={`shrink-0 whitespace-nowrap py-2 border-b-2 font-medium cursor-pointer transition-colors ${
+              activeTab === "runs"
+                ? "border-emerald-400 text-emerald-300"
+                : "border-transparent text-zinc-400 hover:text-zinc-200"
             }`}
           >
             Causal &amp; Output View ({logs.length})
@@ -131,8 +135,10 @@ export function BottomDock({
           <button
             type="button"
             onClick={() => selectTab("grid")}
-            className={`shrink-0 whitespace-nowrap font-semibold cursor-pointer transition-colors ${
-              activeTab === "grid" ? "text-fuchsia-400" : "text-zinc-400 hover:text-zinc-200"
+            className={`shrink-0 whitespace-nowrap py-2 border-b-2 font-medium cursor-pointer transition-colors ${
+              activeTab === "grid"
+                ? "border-indigo-400 text-indigo-300"
+                : "border-transparent text-zinc-400 hover:text-zinc-200"
             }`}
           >
             Airflow Run Grid
@@ -140,8 +146,10 @@ export function BottomDock({
           <button
             type="button"
             onClick={() => selectTab("spec")}
-            className={`shrink-0 whitespace-nowrap font-semibold cursor-pointer transition-colors ${
-              activeTab === "spec" ? "text-purple-400" : "text-zinc-400 hover:text-zinc-200"
+            className={`shrink-0 whitespace-nowrap py-2 border-b-2 font-medium cursor-pointer transition-colors ${
+              activeTab === "spec"
+                ? "border-sky-400 text-sky-300"
+                : "border-transparent text-zinc-400 hover:text-zinc-200"
             }`}
           >
             Open Agentic Spec (.json)
@@ -149,12 +157,12 @@ export function BottomDock({
           <button
             type="button"
             onClick={() => selectTab("diagnostics")}
-            className={`shrink-0 whitespace-nowrap font-semibold cursor-pointer transition-colors ${
+            className={`shrink-0 whitespace-nowrap py-2 border-b-2 font-medium cursor-pointer transition-colors ${
               activeTab === "diagnostics"
-                ? "text-amber-300"
+                ? "border-amber-400 text-amber-300"
                 : diagnostics.errors + diagnostics.warnings > 0
-                  ? "text-amber-400/80 hover:text-amber-200"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "border-transparent text-amber-400/80 hover:text-amber-200"
+                  : "border-transparent text-zinc-400 hover:text-zinc-200"
             }`}
           >
             Diagnostics
@@ -184,6 +192,22 @@ export function BottomDock({
       {!collapsed && (
       <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2.5 sm:p-3.5 text-xs">
         {activeTab === "runs" ? (
+          logs.length === 0 && !isRunning ? (
+            <div className="h-full min-h-[110px] flex flex-col items-center justify-center text-center gap-2.5 px-4">
+              <div className="text-sm font-medium text-zinc-200">
+                Ready to see what these agents find?
+              </div>
+              <p className="text-[11px] text-zinc-400 max-w-md leading-relaxed">
+                Each step runs right in your browser (no server needed). Pick an example or type
+                your question above, then click Run.
+              </p>
+              {onRun && (
+                <Button size="sm" onClick={onRun} className="mt-0.5">
+                  Run this workflow
+                </Button>
+              )}
+            </div>
+          ) : (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-mono text-zinc-500">
@@ -236,6 +260,7 @@ export function BottomDock({
             </div>
             <CausalSummaryView logs={logs} isRunning={isRunning} />
           </div>
+          )
         ) : activeTab === "grid" ? (
           <AirflowRunGrid
             dagId={dagId}

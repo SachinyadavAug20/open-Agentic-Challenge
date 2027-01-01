@@ -24,7 +24,7 @@ export default function App() {
   }, [sidebarOpen]);
 
   return (
-    <div className="h-dvh min-h-0 flex flex-col overflow-hidden bg-[#121215] text-zinc-100">
+    <div className="h-dvh min-h-0 flex flex-col overflow-hidden bg-[#0b0d12] text-zinc-100">
       <TopBar
         byok={ws.byok}
         isRunning={ws.isRunning}
@@ -69,6 +69,10 @@ export default function App() {
           }}
           onAddPeerSite={(url) => {
             ws.handleAddPeerSite(url);
+            setSidebarOpen(false);
+          }}
+          onAddNode={(kind, label) => {
+            ws.handleAddNode(kind, label);
             setSidebarOpen(false);
           }}
           onImportBundle={ws.handleImportBundle}
@@ -123,6 +127,7 @@ export default function App() {
             onDownloadHtml={ws.handleDownloadHtml}
             onImportRunHistory={ws.handleImportRunHistory}
             onSelectNode={ws.setSelectedNodeId}
+            onRun={ws.handleRun}
           />
         </section>
       </div>
