@@ -22,7 +22,7 @@ describe("byok hardening", () => {
     expect(parsed.provider).toBe("openrouter");
     expect(parsed.apiKey).toBe("sk-1");
     expect(parsed.baseUrl).toBe("https://openrouter.ai/api/v1");
-    expect(parsed.model).toBe("meta-llama/llama-3.1-8b-instruct:free");
+    expect(parsed.model).toBe("openai/gpt-4o-mini");
   });
 
   it("falls back to demo defaults for corrupted or unknown config", () => {

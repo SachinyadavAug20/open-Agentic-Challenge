@@ -45,7 +45,7 @@ export const PROVIDER_DEFAULTS: Record<ByokProvider, { baseUrl: string; model: s
   },
   openrouter: {
     baseUrl: "https://openrouter.ai/api/v1",
-    model: "meta-llama/llama-3.1-8b-instruct:free",
+    model: "openai/gpt-4o-mini",
     label: "OpenRouter (BYOK)",
   },
   openai: {
