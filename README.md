@@ -166,7 +166,14 @@ sequenceDiagram
 | **11. Static DAG Diagnostics** — Critical path, worst-case LLM call estimate, warnings & clickable node badges | ![Diagnostics Tab](docs/screenshots/11-diagnostics-tab.png) |
 | **12. Mobile Responsive Layout** — Adaptive workbench with compact top bar, drawer sidebar & overlay inspector | ![Mobile Responsive](docs/screenshots/12-mobile-responsive.png) |
 
-**Automated Walkthrough Video:** [`docs/videos/demo-walkthrough.mp4`](docs/videos/demo-walkthrough.mp4) (captured via headless Chromium + `ffmpeg`).
+**Live Real-World Demo Videos (OpenRouter `openai/gpt-4o-mini` + Live APIs):**
+
+| Real-World Use Case | Video |
+| :--- | :--- |
+| **1. Live Causal Market Analysis** — Semiconductor export restrictions analyzed across 4 streaming AI stages with token/cost tracking, Airflow Run Grid & Diagnostics | [`docs/videos/01-live-causal-market-analysis.mp4`](docs/videos/01-live-causal-market-analysis.mp4) |
+| **2. Live CoinGecko Crypto Watcher** — Real public CoinGecko BTC/ETH API fetch fed into live AI trend analysis, buy/wait guidance & Open Agentic Spec export | [`docs/videos/02-live-price-and-crypto-watcher.mp4`](docs/videos/02-live-price-and-crypto-watcher.mp4) |
+| **3. AI Natural-Language DAG Builder + Peer Discovery** — Generates a custom EV battery supply-chain workflow from plain English, executes live & discovers `agent-manifest.json` | [`docs/videos/03-live-nl-dag-and-peer-discovery.mp4`](docs/videos/03-live-nl-dag-and-peer-discovery.mp4) |
+| **4. Studio Walkthrough (Offline Demo Mode)** — Full overview across templates, inspector, BYOK settings & mobile responsive layout | [`docs/videos/demo-walkthrough.mp4`](docs/videos/demo-walkthrough.mp4) |
 
 ---
 
@@ -198,4 +205,7 @@ npm run docs:screenshots
 
 # 6. Capture headless walkthrough MP4 video (requires system ffmpeg)
 npm run docs:video
+
+# 7. Capture 3 live real-world OpenRouter use-case MP4 videos (key read from env only)
+OPENROUTER_API_KEY=sk-or-... npm run docs:usecases
 ```

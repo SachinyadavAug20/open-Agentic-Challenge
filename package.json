@@ -10,7 +10,8 @@
     "test": "vitest run",
     "build:runtime": "node scripts/build-runtime.mjs",
     "docs:screenshots": "uv run --with playwright python3 scripts/capture_screenshots.py",
-    "docs:video": "uv run --with playwright python3 scripts/capture_video.py"
+    "docs:video": "uv run --with playwright python3 scripts/capture_video.py",
+    "docs:usecases": "uv run --with playwright python3 scripts/capture_usecase_videos.py"
   },
   "dependencies": {
     "@xyflow/react": "^12.4.2",
