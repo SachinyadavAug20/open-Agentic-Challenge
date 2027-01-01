@@ -163,6 +163,10 @@ sequenceDiagram
 | **8. Interactive Edge Label Editor** — Click any edge to rename its label or delete the connection | ![Edge Label Editor](docs/screenshots/08-edge-label-editor.png) |
 | **9. Live Data Fetch Presets** — 1-click CoinGecko BTC/ETH & HackerNews APIs fed into downstream agents | ![Data Fetch Presets](docs/screenshots/09-data-fetch-presets.png) |
 | **10. Watch Mode (30s Auto-Run)** — Continuous live polling mode for real-time market & price tracking | ![Watch Mode Active](docs/screenshots/10-watch-mode-active.png) |
+| **11. Static DAG Diagnostics** — Critical path, worst-case LLM call estimate, warnings & clickable node badges | ![Diagnostics Tab](docs/screenshots/11-diagnostics-tab.png) |
+| **12. Mobile Responsive Layout** — Adaptive workbench with compact top bar, drawer sidebar & overlay inspector | ![Mobile Responsive](docs/screenshots/12-mobile-responsive.png) |
+
+**Automated Walkthrough Video:** [`docs/videos/demo-walkthrough.mp4`](docs/videos/demo-walkthrough.mp4) (captured via headless Chromium + `ffmpeg`).
 
 ---
 
@@ -189,6 +193,9 @@ npm test
 # 4. Build for production (also regenerates public/runtime/browser-runtime.js)
 npm run build
 
-# 5. Capture all 10 documentation screenshots via headless Chromium
-uv run --with playwright python3 scripts/capture_screenshots.py
+# 5. Capture all 12 documentation screenshots via headless Chromium
+npm run docs:screenshots
+
+# 6. Capture headless walkthrough MP4 video (requires system ffmpeg)
+npm run docs:video
 ```
