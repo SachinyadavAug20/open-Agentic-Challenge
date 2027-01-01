@@ -166,14 +166,35 @@ sequenceDiagram
 | **11. Static DAG Diagnostics** — Critical path, worst-case LLM call estimate, warnings & clickable node badges | ![Diagnostics Tab](docs/screenshots/11-diagnostics-tab.png) |
 | **12. Mobile Responsive Layout** — Adaptive workbench with compact top bar, drawer sidebar & overlay inspector | ![Mobile Responsive](docs/screenshots/12-mobile-responsive.png) |
 
-**Live Real-World Demo Videos (OpenRouter `openai/gpt-4o-mini` + Live APIs):**
+### Live Real-World Demo GIFs (Auto-Playable on GitHub)
 
-| Real-World Use Case | Video |
-| :--- | :--- |
-| **1. Live Causal Market Analysis** — Semiconductor export restrictions analyzed across 4 streaming AI stages with token/cost tracking, Airflow Run Grid & Diagnostics | [`docs/videos/01-live-causal-market-analysis.mp4`](docs/videos/01-live-causal-market-analysis.mp4) |
-| **2. Live CoinGecko Crypto Watcher** — Real public CoinGecko BTC/ETH API fetch fed into live AI trend analysis, buy/wait guidance & Open Agentic Spec export | [`docs/videos/02-live-price-and-crypto-watcher.mp4`](docs/videos/02-live-price-and-crypto-watcher.mp4) |
-| **3. AI Natural-Language DAG Builder + Peer Discovery** — Generates a custom EV battery supply-chain workflow from plain English, executes live & discovers `agent-manifest.json` | [`docs/videos/03-live-nl-dag-and-peer-discovery.mp4`](docs/videos/03-live-nl-dag-and-peer-discovery.mp4) |
-| **4. Studio Walkthrough (Offline Demo Mode)** — Full overview across templates, inspector, BYOK settings & mobile responsive layout | [`docs/videos/demo-walkthrough.mp4`](docs/videos/demo-walkthrough.mp4) |
+#### 1. Live Causal Market Analysis (`OpenRouter openai/gpt-4o-mini`)
+Semiconductor export restrictions analyzed across 4 streaming AI stages with token/cost tracking, Airflow Run Grid & Diagnostics.
+
+![Live Causal Market Analysis](docs/videos/01-live-causal-market-analysis.gif)
+
+<sub>Full MP4: [`docs/videos/01-live-causal-market-analysis.mp4`](docs/videos/01-live-causal-market-analysis.mp4)</sub>
+
+#### 2. Live CoinGecko Crypto Watcher (`CoinGecko API + OpenRouter`)
+Real public CoinGecko BTC/ETH API fetch fed into live AI trend analysis, buy/wait guidance & Open Agentic Spec export.
+
+![Live CoinGecko Crypto Watcher](docs/videos/02-live-price-and-crypto-watcher.gif)
+
+<sub>Full MP4: [`docs/videos/02-live-price-and-crypto-watcher.mp4`](docs/videos/02-live-price-and-crypto-watcher.mp4)</sub>
+
+#### 3. AI Natural-Language DAG Builder + Peer Discovery (`OpenRouter`)
+Generates a custom EV battery supply-chain workflow from plain English, executes live & discovers `agent-manifest.json`.
+
+![AI Natural-Language DAG Builder and Peer Discovery](docs/videos/03-live-nl-dag-and-peer-discovery.gif)
+
+<sub>Full MP4: [`docs/videos/03-live-nl-dag-and-peer-discovery.mp4`](docs/videos/03-live-nl-dag-and-peer-discovery.mp4)</sub>
+
+#### 4. Full Studio Walkthrough (Offline Demo Mode)
+Templates, node inspector, BYOK settings (Mozilla Otari & NVIDIA NIM) & mobile responsive layout.
+
+![Studio Walkthrough](docs/videos/demo-walkthrough.gif)
+
+<sub>Full MP4: [`docs/videos/demo-walkthrough.mp4`](docs/videos/demo-walkthrough.mp4)</sub>
 
 ---
 

@@ -1,13 +1,26 @@
-# Live Demo Videos
+# Live Demo GIFs & Videos
 
-All videos are generated headlessly via Playwright + system `ffmpeg` against the production Vite preview build (`npm run build`).
+All demos are generated headlessly via Playwright + system `ffmpeg` against the production Vite preview build (`npm run build`). Animated GIFs are 960px wide and optimized (<1 MB each) for instant inline playback on GitHub.
 
-| File | What It Demonstrates | Mode |
-| :--- | :--- | :--- |
-| [01-live-causal-market-analysis.mp4](01-live-causal-market-analysis.mp4) | Semiconductor export restriction analysis across 4 streaming AI agents, Airflow Run Grid, token/cost summary, and Diagnostics | Live OpenRouter (`openai/gpt-4o-mini`) |
-| [02-live-price-and-crypto-watcher.mp4](02-live-price-and-crypto-watcher.mp4) | CoinGecko live BTC/ETH API fetch fed into AI trend analysis and Open Agentic Spec (`.json`) export | Live CoinGecko + OpenRouter |
-| [03-live-nl-dag-and-peer-discovery.mp4](03-live-nl-dag-and-peer-discovery.mp4) | Generating a custom EV battery supply-chain DAG from plain English, executing it live, and loading `agent-manifest.json` in Peer Explorer | Live OpenRouter |
-| [demo-walkthrough.mp4](demo-walkthrough.mp4) | Fast offline overview covering templates, inspector, BYOK modal (Otari & NVIDIA NIM), and mobile responsive view | Offline Demo Simulator |
+## 1. Live Causal Market Analysis (OpenRouter `openai/gpt-4o-mini`)
+![Live Causal Market Analysis](01-live-causal-market-analysis.gif)
+
+- MP4: [01-live-causal-market-analysis.mp4](01-live-causal-market-analysis.mp4)
+
+## 2. Live CoinGecko Crypto Watcher (CoinGecko + OpenRouter)
+![Live CoinGecko Crypto Watcher](02-live-price-and-crypto-watcher.gif)
+
+- MP4: [02-live-price-and-crypto-watcher.mp4](02-live-price-and-crypto-watcher.mp4)
+
+## 3. AI Natural-Language DAG Builder + Peer Discovery (OpenRouter)
+![AI Natural-Language DAG Builder and Peer Discovery](03-live-nl-dag-and-peer-discovery.gif)
+
+- MP4: [03-live-nl-dag-and-peer-discovery.mp4](03-live-nl-dag-and-peer-discovery.mp4)
+
+## 4. Full Studio Walkthrough (Offline Demo Mode)
+![Studio Walkthrough](demo-walkthrough.gif)
+
+- MP4: [demo-walkthrough.mp4](demo-walkthrough.mp4)
 
 ## Regenerate
 
