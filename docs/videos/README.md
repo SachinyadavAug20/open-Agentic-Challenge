@@ -30,4 +30,7 @@ npm run docs:video
 
 # Live real-world use-case videos (key is read from env only, never saved or displayed)
 OPENROUTER_API_KEY=sk-or-... npm run docs:usecases
+
+# Add hook intro cards, timed step captions, progress bar & outcome end cards (+ crisp 1280x720 GIFs)
+npm run docs:enhance
 ```
