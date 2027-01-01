@@ -174,6 +174,18 @@ export function normalizeNetwork(raw: unknown): AgentNetwork {
   };
 }
 
+function isSafeHttpUrl(url: string): boolean {
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith("/")) return !trimmed.startsWith("//");
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 function resolveAgainstBase(url: string, base: string): string {
   if (/^https?:\/\//i.test(url)) return url;
   try {
@@ -328,7 +340,7 @@ export async function runAgentNetwork(
   let totalTokens = 0;
   let totalCostUsd = 0;
   let hasCostEstimate = false;
-  let context = String(inputPrompt ?? "");
+  const goalPrompt = String(inputPrompt ?? "");
 
   for (const agentId of orderedIds) {
     const agent = agents[agentId];
@@ -375,36 +387,44 @@ export async function runAgentNetwork(
 
     let prefix = "";
     if (agent.peer_manifest_url) {
-      try {
-        const peerUrl = resolveAgainstBase(agent.peer_manifest_url, base);
-        const peerRes = await fetchWithRetry(peerUrl);
-        if (peerRes.ok) {
-          const peerManifest = (await peerRes.json()) as AgentManifest;
-          prefix += `[Peer: ${peerManifest.site_name ?? agent.peer_manifest_url}] ${(peerManifest.networks ?? []).length} network(s). `;
+      if (!isSafeHttpUrl(agent.peer_manifest_url)) {
+        prefix += `[Peer blocked: unsafe URL ${agent.peer_manifest_url}] `;
+      } else {
+        try {
+          const peerUrl = resolveAgainstBase(agent.peer_manifest_url, base);
+          const peerRes = await fetchWithRetry(peerUrl);
+          if (peerRes.ok) {
+            const peerManifest = (await peerRes.json()) as AgentManifest;
+            prefix += `[Peer: ${peerManifest.site_name ?? agent.peer_manifest_url}] ${(peerManifest.networks ?? []).length} network(s). `;
+          }
+        } catch {
+          prefix += `[Peer unreachable: ${agent.peer_manifest_url}] `;
         }
-      } catch {
-        prefix += `[Peer unreachable: ${agent.peer_manifest_url}] `;
       }
     }
 
     if (agent.kind === "data_fetch" && agent.data_url) {
-      try {
-        const dataUrl = resolveAgainstBase(agent.data_url, base);
-        const dataRes = await fetchWithRetry(dataUrl);
-        if (dataRes.ok) {
-          const rawText = await dataRes.text();
-          prefix += `[Live Data from ${agent.data_url}]:\n${rawText.slice(0, 1500)}\n\n`;
-        } else {
-          prefix += `[Data Fetch HTTP ${dataRes.status} from ${agent.data_url}] `;
+      if (!isSafeHttpUrl(agent.data_url)) {
+        prefix += `[Data Fetch blocked: unsafe URL ${agent.data_url}] `;
+      } else {
+        try {
+          const dataUrl = resolveAgainstBase(agent.data_url, base);
+          const dataRes = await fetchWithRetry(dataUrl);
+          if (dataRes.ok) {
+            const rawText = await dataRes.text();
+            prefix += `[Live Data from ${agent.data_url}]:\n${rawText.slice(0, 1500)}\n\n`;
+          } else {
+            prefix += `[Data Fetch HTTP ${dataRes.status} from ${agent.data_url}] `;
+          }
+        } catch (err) {
+          const reason = err instanceof Error ? err.message : "unknown error";
+          prefix += `[Data Fetch failed for ${agent.data_url}: ${reason}] `;
         }
-      } catch (err) {
-        const reason = err instanceof Error ? err.message : "unknown error";
-        prefix += `[Data Fetch failed for ${agent.data_url}: ${reason}] `;
       }
     }
 
     const upstream = buildUpstreamContext(network, agentId, outputs);
-    const userContent = [context, upstream ? `Upstream Context:\n${upstream}` : ""]
+    const userContent = [goalPrompt, upstream ? `Upstream Context:\n${upstream}` : ""]
       .filter(Boolean)
       .join("\n\n");
 
@@ -598,7 +618,6 @@ export async function runAgentNetwork(
       ...(agentCompletionTokens > 0 ? { completionTokens: agentCompletionTokens } : {}),
       ...(agentCostUsd !== undefined ? { costUsd: agentCostUsd } : {}),
     });
-    context = `${context}\n\n[${agentId}]: ${output}`;
   }
 
   return {

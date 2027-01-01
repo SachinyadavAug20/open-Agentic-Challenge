@@ -288,4 +288,30 @@ describe("specCompiler LLM tuning metadata", () => {
     expect(validation.warnings.some((w) => w.includes("temperature is clamped"))).toBe(true);
     expect(validation.warnings.some((w) => w.includes("maxTokens is clamped"))).toBe(true);
   });
+
+  it("picks a root trigger node as front_agent even when it is not first in nodes[]", () => {
+    const dag = {
+      id: "reordered",
+      name: "Reordered",
+      description: "Output listed before trigger",
+      nodes: [
+        {
+          id: "out",
+          type: "output" as const,
+          position: { x: 200, y: 0 },
+          data: { label: "Output", kind: "output" as const, instructions: "Finish", status: "idle" as const },
+        },
+        {
+          id: "start",
+          type: "trigger" as const,
+          position: { x: 0, y: 0 },
+          data: { label: "Start", kind: "trigger" as const, instructions: "Begin", status: "idle" as const },
+        },
+      ],
+      edges: [{ id: "e1", source: "start", target: "out" }],
+    };
+    const { manifest, network } = compileDagToAgenticSpec(dag);
+    expect(manifest.networks[0].front_agent).toBe("start");
+    expect(network.front_agent).toBe("start");
+  });
 });

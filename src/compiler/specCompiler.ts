@@ -227,7 +227,20 @@ export function compileDagToAgenticSpec(dag: AgentDagSpec): {
     };
   }
 
-  const frontAgent = dag.nodes[0]?.id ?? "entry";
+  const nodeIds = new Set(dag.nodes.map((n) => n.id));
+  const inDegree = new Map<string, number>();
+  for (const node of dag.nodes) inDegree.set(node.id, 0);
+  for (const edge of dag.edges) {
+    if (edge.source !== edge.target && nodeIds.has(edge.source) && nodeIds.has(edge.target)) {
+      inDegree.set(edge.target, (inDegree.get(edge.target) ?? 0) + 1);
+    }
+  }
+  const roots = dag.nodes.filter((n) => (inDegree.get(n.id) ?? 0) === 0);
+  const frontAgent =
+    roots.find((n) => n.data.kind === "trigger")?.id ??
+    roots[0]?.id ??
+    dag.nodes[0]?.id ??
+    "entry";
 
   return {
     manifest: {

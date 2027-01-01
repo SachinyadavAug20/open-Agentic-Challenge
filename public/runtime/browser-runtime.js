@@ -258,6 +258,17 @@
       agents
     };
   }
+  function isSafeHttpUrl(url) {
+    const trimmed = url.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith("/")) return !trimmed.startsWith("//");
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      return false;
+    }
+  }
   function resolveAgainstBase(url, base) {
     if (/^https?:\/\//i.test(url)) return url;
     try {
@@ -374,7 +385,7 @@
     let totalTokens = 0;
     let totalCostUsd = 0;
     let hasCostEstimate = false;
-    let context = String(inputPrompt ?? "");
+    const goalPrompt = String(inputPrompt ?? "");
     for (const agentId of orderedIds) {
       const agent = agents[agentId];
       if (!agent) continue;
@@ -412,37 +423,45 @@
       };
       let prefix = "";
       if (agent.peer_manifest_url) {
-        try {
-          const peerUrl = resolveAgainstBase(agent.peer_manifest_url, base);
-          const peerRes = await fetchWithRetry(peerUrl);
-          if (peerRes.ok) {
-            const peerManifest = await peerRes.json();
-            prefix += `[Peer: ${peerManifest.site_name ?? agent.peer_manifest_url}] ${(peerManifest.networks ?? []).length} network(s). `;
+        if (!isSafeHttpUrl(agent.peer_manifest_url)) {
+          prefix += `[Peer blocked: unsafe URL ${agent.peer_manifest_url}] `;
+        } else {
+          try {
+            const peerUrl = resolveAgainstBase(agent.peer_manifest_url, base);
+            const peerRes = await fetchWithRetry(peerUrl);
+            if (peerRes.ok) {
+              const peerManifest = await peerRes.json();
+              prefix += `[Peer: ${peerManifest.site_name ?? agent.peer_manifest_url}] ${(peerManifest.networks ?? []).length} network(s). `;
+            }
+          } catch {
+            prefix += `[Peer unreachable: ${agent.peer_manifest_url}] `;
           }
-        } catch {
-          prefix += `[Peer unreachable: ${agent.peer_manifest_url}] `;
         }
       }
       if (agent.kind === "data_fetch" && agent.data_url) {
-        try {
-          const dataUrl = resolveAgainstBase(agent.data_url, base);
-          const dataRes = await fetchWithRetry(dataUrl);
-          if (dataRes.ok) {
-            const rawText = await dataRes.text();
-            prefix += `[Live Data from ${agent.data_url}]:
+        if (!isSafeHttpUrl(agent.data_url)) {
+          prefix += `[Data Fetch blocked: unsafe URL ${agent.data_url}] `;
+        } else {
+          try {
+            const dataUrl = resolveAgainstBase(agent.data_url, base);
+            const dataRes = await fetchWithRetry(dataUrl);
+            if (dataRes.ok) {
+              const rawText = await dataRes.text();
+              prefix += `[Live Data from ${agent.data_url}]:
 ${rawText.slice(0, 1500)}
 
 `;
-          } else {
-            prefix += `[Data Fetch HTTP ${dataRes.status} from ${agent.data_url}] `;
+            } else {
+              prefix += `[Data Fetch HTTP ${dataRes.status} from ${agent.data_url}] `;
+            }
+          } catch (err) {
+            const reason = err instanceof Error ? err.message : "unknown error";
+            prefix += `[Data Fetch failed for ${agent.data_url}: ${reason}] `;
           }
-        } catch (err) {
-          const reason = err instanceof Error ? err.message : "unknown error";
-          prefix += `[Data Fetch failed for ${agent.data_url}: ${reason}] `;
         }
       }
       const upstream = buildUpstreamContext(network, agentId, outputs);
-      const userContent = [context, upstream ? `Upstream Context:
+      const userContent = [goalPrompt, upstream ? `Upstream Context:
 ${upstream}` : ""].filter(Boolean).join("\n\n");
       const produceOnce = async (promptText) => {
         if (!byokConfig || byokConfig.provider === "demo" || !byokConfig.baseUrl) {
@@ -597,9 +616,6 @@ ${out.text}`);
         ...agentCompletionTokens > 0 ? { completionTokens: agentCompletionTokens } : {},
         ...agentCostUsd !== void 0 ? { costUsd: agentCostUsd } : {}
       });
-      context = `${context}
-
-[${agentId}]: ${output}`;
     }
     return {
       status: "completed",

@@ -673,4 +673,62 @@ describe("networkRuntime per-agent LLM tuning", () => {
     expect(net.agents.b.temperature).toBe(0);
     expect(net.agents.b.max_tokens).toBe(1);
   });
+
+  it("blocks unsafe peer/data URLs and does not duplicate upstream context", async () => {
+    const prompts: string[] = [];
+    let calls = 0;
+    const fetchImpl = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      const url = String(input);
+      if (url.startsWith("/agent-manifest.json")) {
+        return jsonResponse({
+          site_name: "Safe Site",
+          networks: [{ id: "n", network_file: "/n.network.json" }],
+        });
+      }
+      if (url.endsWith("/n.network.json")) {
+        return jsonResponse({
+          id: "n",
+          front_agent: "a",
+          agents: {
+            a: {
+              instructions: "First",
+              kind: "data_fetch",
+              data_url: "file:///etc/passwd",
+              peer_manifest_url: "javascript:alert(1)",
+              downstream: ["b"],
+            },
+            b: { instructions: "Second" },
+          },
+        });
+      }
+      if (url === "https://api.example.test/v1/chat/completions") {
+        const body = JSON.parse(String(init?.body)) as {
+          messages: Array<{ role: string; content: string }>;
+        };
+        prompts.push(body.messages[1].content);
+        calls += 1;
+        return jsonResponse({
+          choices: [{ message: { content: `out-${calls}` } }],
+        });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    }) as unknown as typeof fetch;
+
+    const result = await runAgentNetwork(
+      "/agent-manifest.json",
+      "goal",
+      {
+        provider: "openai",
+        apiKey: "sk-test",
+        baseUrl: "https://api.example.test/v1",
+        model: "gpt-4o-mini",
+      },
+      null,
+      { fetchImpl }
+    );
+
+    expect(result.trace[0].output).toContain("Peer blocked: unsafe URL");
+    expect(result.trace[0].output).toContain("Data Fetch blocked: unsafe URL");
+    expect(prompts[1].match(/\[a\]:/g) ?? []).toHaveLength(1);
+  });
 });
