@@ -189,7 +189,28 @@ Generates a custom EV battery supply-chain workflow from plain English, executes
 
 <sub>Full MP4: [`docs/videos/03-live-nl-dag-and-peer-discovery.mp4`](docs/videos/03-live-nl-dag-and-peer-discovery.mp4)</sub>
 
-#### 4. Full Studio Walkthrough (Offline Demo Mode)
+#### 4. Human-in-the-Loop Approval Gates & Bounded Loops
+Adds an Approval Gate (pauses execution safely until approved), inspects the Diagnostics warning, toggles approval, and adds a bounded Loop node.
+
+![Approval Gates and Bounded Loops](docs/videos/04-approval-gate-and-loop-safeguards.gif)
+
+<sub>Full MP4: [`docs/videos/04-approval-gate-and-loop-safeguards.mp4`](docs/videos/04-approval-gate-and-loop-safeguards.mp4)</sub>
+
+#### 5. Peer Agentic Site Explorer, Direct Call & DAG Diff Import
+Loads `agent-manifest.json`, calls a peer network directly in-browser with full trace output, previews the DAG diff, and imports onto the canvas.
+
+![Peer Explorer Diff and Import](docs/videos/05-peer-explorer-diff-and-import.gif)
+
+<sub>Full MP4: [`docs/videos/05-peer-explorer-diff-and-import.mp4`](docs/videos/05-peer-explorer-diff-and-import.mp4)</sub>
+
+#### 6. Spec Compiler, Diagnostics, TB Layout & Mobile Responsive UX
+Runs multiple times into the Airflow Run Grid, inspects Diagnostics & live Open Agentic Spec JSON exports, switches to vertical `TB` layout + MiniMap, and checks mobile responsiveness.
+
+![Spec Compiler Diagnostics and Mobile Responsive](docs/videos/06-spec-export-and-mobile-responsive.gif)
+
+<sub>Full MP4: [`docs/videos/06-spec-export-and-mobile-responsive.mp4`](docs/videos/06-spec-export-and-mobile-responsive.mp4)</sub>
+
+#### 7. Full Studio Walkthrough (Offline Demo Mode)
 Templates, node inspector, BYOK settings (Mozilla Otari & NVIDIA NIM) & mobile responsive layout.
 
 ![Studio Walkthrough](docs/videos/demo-walkthrough.gif)
