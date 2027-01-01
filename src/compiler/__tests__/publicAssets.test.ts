@@ -4,6 +4,7 @@ import runtimeRaw from "../../../public/runtime/browser-runtime.js?raw";
 import causalWatcherRaw from "../../../public/networks/causal-watcher.network.json?raw";
 import priceTrackerRaw from "../../../public/networks/price-tracker.network.json?raw";
 import resourceOsRaw from "../../../public/networks/resource-os.network.json?raw";
+import vercelRaw from "../../../vercel.json?raw";
 import { parseNetworkJson } from "../parseDag";
 
 const AGGREGATED_NETWORK_FILES: Record<string, string> = {
@@ -41,5 +42,26 @@ describe("public Open Agentic Web assets", () => {
     expect(runtimeRaw).toContain("OpenAgenticRuntime");
     expect(runtimeRaw).toContain("runAgentNetwork");
     expect(() => new Function(runtimeRaw)).not.toThrow();
+  });
+
+  it("vercel.json enables CORS for public Open Agentic Web assets", () => {
+    const config = JSON.parse(vercelRaw) as {
+      headers?: Array<{
+        source: string;
+        headers: Array<{ key: string; value: string }>;
+      }>;
+    };
+    const bySource = new Map(
+      (config.headers ?? []).map((entry) => [entry.source, entry.headers])
+    );
+    for (const source of ["/agent-manifest.json", "/networks/(.*)", "/runtime/(.*)"]) {
+      const headers = bySource.get(source);
+      expect(headers, `missing CORS headers for ${source}`).toBeDefined();
+      expect(
+        headers!.some(
+          (h) => h.key.toLowerCase() === "access-control-allow-origin" && h.value === "*"
+        )
+      ).toBe(true);
+    }
   });
 });
