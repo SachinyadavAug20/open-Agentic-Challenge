@@ -1,6 +1,6 @@
 # Live Demo GIFs & Videos
 
-All demos are generated headlessly via Playwright + system `ffmpeg` against the production Vite preview build (`npm run build`). Animated GIFs are 960px wide and optimized (<1 MB each) for instant inline playback on GitHub.
+All demos are generated headlessly via Playwright + system `ffmpeg` against the production Vite preview build (`npm run build`). Animated GIFs are full native **1280×720**, 256-color, zero-dither for crisp UI text and instant inline playback on GitHub.
 
 ## 1. Live Causal Market Analysis (OpenRouter `openai/gpt-4o-mini`)
 ![Live Causal Market Analysis](01-live-causal-market-analysis.gif)
