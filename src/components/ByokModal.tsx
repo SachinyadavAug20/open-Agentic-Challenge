@@ -16,8 +16,15 @@ export function ByokModal({ config, onSave, onClose }: ByokModalProps) {
   const testAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    return () => testAbortRef.current?.abort();
-  }, []);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      testAbortRef.current?.abort();
+    };
+  }, [onClose]);
 
   const handleProviderChange = (provider: ByokProvider) => {
     const defaults = PROVIDER_DEFAULTS[provider];
@@ -69,8 +76,8 @@ export function ByokModal({ config, onSave, onClose }: ByokModalProps) {
               BYOK LLM &amp; Router Settings
             </h2>
             <p className="text-[11px] text-zinc-400">
-              Keys stay in this browser&apos;s localStorage and are sent only to the provider you
-              choose. Avoid saving keys on shared machines.
+              Keys stay in this browser (localStorage, or tab-only sessionStorage) and are sent
+              only to the provider you choose. Avoid saving keys on shared machines.
             </p>
           </div>
           <Button variant="ghost" size="sm" className="shrink-0" onClick={onClose}>

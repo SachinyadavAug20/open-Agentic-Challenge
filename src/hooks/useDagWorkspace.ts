@@ -121,6 +121,13 @@ export function useDagWorkspace() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        Boolean(target?.isContentEditable);
+      if (isEditable) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
         if (e.shiftKey) {
           e.preventDefault();
@@ -245,6 +252,7 @@ export function useDagWorkspace() {
       setDagKey(`gen_${Date.now()}`);
       setRunInput(promptText);
       setSelectedNodeId(null);
+      setSelectedEdgeId(null);
       setLogs([]);
     } finally {
       setIsGenerating(false);
@@ -357,6 +365,7 @@ export function useDagWorkspace() {
         replaceDag({ ...dag, nodes: layoutDagNodes(dag.nodes, dag.edges, layoutDir) });
         setDagKey(`imp_${Date.now()}`);
         setSelectedNodeId(null);
+        setSelectedEdgeId(null);
         setLogs([]);
         setRunInput(dag.description);
         return true;
@@ -418,11 +427,20 @@ export function useDagWorkspace() {
     const updateNodeStatus = (nodeId: string, status: NodeRunStatus, output?: string) => {
       replaceDag((prev) => ({
         ...prev,
-        nodes: prev.nodes.map((n) =>
-          n.id === nodeId
-            ? { ...n, data: { ...n.data, status, ...(output ? { lastOutput: output } : {}) } }
-            : n
-        ),
+        nodes: prev.nodes.map((n) => {
+          if (n.id !== nodeId) return n;
+          if (status === "queued" && output === undefined) {
+            return { ...n, data: { ...n.data, status, lastOutput: undefined } };
+          }
+          return {
+            ...n,
+            data: {
+              ...n.data,
+              status,
+              ...(output !== undefined ? { lastOutput: output } : {}),
+            },
+          };
+        }),
       }));
     };
 

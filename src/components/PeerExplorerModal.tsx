@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Globe, Play, Download, RefreshCw } from "lucide-react";
 import type { ByokConfig } from "../runtime/byok";
 import type { AgentManifest, NetworkRunResult } from "../runtime/networkRuntime";
@@ -43,6 +43,14 @@ export function PeerExplorerModal({
     diff: DagDiff;
   } | null>(null);
   const [liveStream, setLiveStream] = useState<{ agentId: string; text: string } | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   const handleLoadManifest = async () => {
     setLoadingManifest(true);
