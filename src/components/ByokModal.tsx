@@ -68,9 +68,9 @@ export function ByokModal({ config, onSave, onClose }: ByokModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="byok-modal-title"
-        className="w-full max-w-md max-h-[calc(100dvh-1rem)] sm:max-h-[90dvh] overflow-y-auto rounded-sm border-2 border-zinc-500 bg-[#1A1A1E] p-4 sm:p-5 space-y-4 shadow-[6px_6px_0px_#09090b]"
+        className="w-full max-w-md max-h-[calc(100dvh-1rem)] sm:max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#2c3345] bg-[#141821] p-4 sm:p-5 space-y-4 shadow-2xl"
       >
-        <div className="flex items-start justify-between gap-3 border-b-2 border-zinc-700 pb-3">
+        <div className="flex items-start justify-between gap-3 border-b border-[#202635] pb-3">
           <div className="min-w-0">
             <h2 id="byok-modal-title" className="text-sm font-bold text-zinc-100">
               BYOK LLM &amp; Router Settings
@@ -91,7 +91,7 @@ export function ByokModal({ config, onSave, onClose }: ByokModalProps) {
             <select
               value={draft.provider}
               onChange={(e) => handleProviderChange(e.target.value as ByokProvider)}
-              className="w-full h-8 rounded-sm bg-[#121215] border-2 border-zinc-700 px-2.5 text-xs text-zinc-100 focus:outline-none focus:border-purple-500"
+              className="w-full h-8 rounded-lg bg-[#0e1118] border border-[#2a3142] px-2.5 text-xs text-zinc-100 focus:outline-none focus:border-emerald-500/70"
             >
               {(Object.keys(PROVIDER_DEFAULTS) as ByokProvider[]).map((key) => (
                 <option key={key} value={key}>
@@ -102,7 +102,7 @@ export function ByokModal({ config, onSave, onClose }: ByokModalProps) {
           </div>
 
           {draft.provider === "nvidia" && (
-            <div className="rounded-sm border-2 border-lime-500/60 bg-lime-950/40 px-2.5 py-2 text-[11px] text-lime-200">
+            <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-[11px] text-emerald-200">
               Paste your <span className="font-mono font-semibold">nvapi-...</span> key below.
               Automatically routes via <span className="font-mono">/nvidia-api</span> to avoid CORS.
             </div>
@@ -164,7 +164,7 @@ export function ByokModal({ config, onSave, onClose }: ByokModalProps) {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-zinc-700">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#202635]">
           <Button variant="secondary" disabled={testing} onClick={handleTestKey}>
             {testing ? "Testing..." : "Test Connection"}
           </Button>

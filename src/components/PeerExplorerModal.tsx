@@ -146,9 +146,9 @@ export function PeerExplorerModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="peer-explorer-title"
-        className="w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] overflow-y-auto rounded-sm border-2 border-zinc-500 bg-[#1A1A1E] p-3 sm:p-5 space-y-4 shadow-[6px_6px_0px_#09090b]"
+        className="w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] overflow-y-auto rounded-2xl border border-[#2c3345] bg-[#141821] p-4 sm:p-5 space-y-4 shadow-2xl"
       >
-        <div className="flex items-start justify-between gap-2 border-b-2 border-zinc-700 pb-3">
+        <div className="flex items-start justify-between gap-2 border-b border-[#202635] pb-3">
           <div className="flex items-start gap-2 min-w-0">
             <Globe className="w-4 h-4 mt-0.5 shrink-0 text-fuchsia-400" />
             <div className="min-w-0">

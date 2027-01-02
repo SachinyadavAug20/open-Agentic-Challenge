@@ -39,9 +39,9 @@ export function NodeInspectorPanel({
   };
 
   return (
-    <div className="absolute inset-y-0 right-0 z-20 w-[min(20rem,calc(100vw-1rem))] max-w-full border-l-2 border-zinc-700 bg-[#18181b] p-3 sm:p-4 flex flex-col gap-3 overflow-y-auto text-xs shadow-[-8px_0_16px_rgba(0,0,0,0.35)] md:static md:z-auto md:w-72 md:shrink-0 md:shadow-none">
-      <div className="flex items-center justify-between">
-        <h3 className="font-bold text-zinc-100">Edit Node</h3>
+    <div className="absolute inset-y-0 right-0 z-20 w-[min(20rem,calc(100vw-1rem))] max-w-full border-l border-[#202635] bg-[#12151c] p-3.5 sm:p-4 flex flex-col gap-3 overflow-y-auto text-xs shadow-[-12px_0_28px_rgba(0,0,0,0.45)] md:static md:z-auto md:w-72 md:shrink-0 md:shadow-none">
+      <div className="flex items-center justify-between border-b border-[#202635] pb-2.5">
+        <h3 className="font-semibold text-zinc-100">Edit Step</h3>
         <Button variant="ghost" size="sm" onClick={onClose}>
           Close
         </Button>
@@ -62,7 +62,7 @@ export function NodeInspectorPanel({
         <select
           value={node.data.kind}
           onChange={(e) => updateData({ kind: e.target.value as AgentNodeKind })}
-          className="w-full h-8 rounded-sm bg-[#121215] border-2 border-zinc-700 px-2.5 text-xs text-zinc-100 focus:outline-none focus:border-purple-500"
+          className="w-full h-8 rounded-lg bg-[#0e1118] border border-[#2a3142] px-2.5 text-xs text-zinc-100 focus:outline-none focus:border-emerald-500/70"
         >
           {NODE_KINDS.map((kind) => (
             <option key={kind} value={kind}>
