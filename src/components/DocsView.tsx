@@ -154,7 +154,7 @@ export function DocsView({ onOpenStudio, onGoHome }: DocsViewProps) {
         </div>
       </header>
 
-      <main className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+      <main className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10 animate-fade-up">
         {/* 1. Why no backend */}
         <section className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
           <div className="md:col-span-7 space-y-2.5">

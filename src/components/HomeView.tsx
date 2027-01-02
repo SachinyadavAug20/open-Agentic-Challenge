@@ -64,7 +64,7 @@ export function HomeView({ onOpenStudio, onOpenDocs }: HomeViewProps) {
       </header>
 
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-12 text-center">
-        <div className="max-w-2xl space-y-5">
+        <div className="max-w-2xl space-y-5 animate-fade-up">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-zinc-50">
             AI agent workflows{" "}
             <span className="text-emerald-400">in your browser.</span>
@@ -93,7 +93,10 @@ export function HomeView({ onOpenStudio, onOpenDocs }: HomeViewProps) {
           </div>
         </div>
 
-        <section className="w-full max-w-4xl mt-16 grid grid-cols-1 md:grid-cols-3 gap-3 text-left">
+        <section
+          className="w-full max-w-4xl mt-16 grid grid-cols-1 md:grid-cols-3 gap-3 text-left animate-fade-up"
+          style={{ animationDelay: "90ms" }}
+        >
           {HIGHLIGHTS.map((item) => {
             const Icon = item.icon;
             return (

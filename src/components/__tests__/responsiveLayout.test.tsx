@@ -5,6 +5,8 @@ import { SidebarControls } from "../SidebarControls";
 import { NodeInspectorPanel } from "../NodeInspectorPanel";
 import { ByokModal } from "../ByokModal";
 import { PeerExplorerModal } from "../PeerExplorerModal";
+import { HomeView } from "../HomeView";
+import { DocsView } from "../DocsView";
 import type { ByokConfig } from "../../runtime/byok";
 import type { AgentDagNode } from "../../types/dag";
 import { DAG_TEMPLATES } from "../../data/templates";
@@ -130,5 +132,24 @@ describe("responsive workbench layout", () => {
     expect(peerHtml).toContain("max-w-2xl");
     expect(peerHtml).toContain("flex-col sm:flex-row");
     expect(peerHtml).toContain("overflow-y-auto");
+  });
+
+  it("renders minimal HomeView and interactive DocsView cleanly", () => {
+    const homeHtml = renderToStaticMarkup(
+      <HomeView onOpenStudio={vi.fn()} onOpenDocs={vi.fn()} />
+    );
+    expect(homeHtml).toContain("Open Tool");
+    expect(homeHtml).toContain("Docs");
+    expect(homeHtml).toContain("/agent-manifest.json");
+    expect(homeHtml).toContain("/.well-known/agent-manifest.json");
+
+    const docsHtml = renderToStaticMarkup(
+      <DocsView onOpenStudio={vi.fn()} onGoHome={vi.fn()} />
+    );
+    expect(docsHtml).toContain("Why no backend?");
+    expect(docsHtml).toContain("Live Simulation");
+    expect(docsHtml).toContain("Chip Tariffs");
+    expect(docsHtml).toContain("Crypto Prices");
+    expect(docsHtml).toContain("Peer Sites");
   });
 });
