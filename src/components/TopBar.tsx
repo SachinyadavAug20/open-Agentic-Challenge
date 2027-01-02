@@ -112,11 +112,8 @@ export function TopBar({
             onClick={onGoHome}
             className="text-left text-[13px] sm:text-sm font-semibold tracking-tight text-zinc-100 truncate hover:text-emerald-300 transition-colors cursor-pointer block"
           >
-            Open Agentic DAG Studio
+            Open Agentic Studio
           </button>
-          <p className="hidden sm:block text-[11px] text-zinc-400 truncate">
-            Visual AI workflow builder that runs right in your browser
-          </p>
         </div>
         {onOpenDocs && (
           <Button

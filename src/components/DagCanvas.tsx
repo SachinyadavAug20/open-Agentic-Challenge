@@ -126,22 +126,22 @@ function DagCanvasInner({
   return (
     <div className="flex-1 min-h-0 min-w-0 flex flex-col">
       {/* Clean prompt / input bar */}
-      <div className="px-3 sm:px-4 py-2.5 border-b border-[#202635] bg-[#12151c] flex items-center gap-2.5 sm:gap-3">
+      <div className="px-3 sm:px-4 py-2 border-b border-[#202635] bg-[#12151c] flex items-center gap-2.5">
         <label
           htmlFor="dag-run-input"
-          className="text-[11px] font-semibold text-zinc-300 shrink-0 whitespace-nowrap"
+          className="text-[11px] font-medium text-zinc-400 shrink-0 whitespace-nowrap"
         >
-          Your Question
+          Input
         </label>
         <Input
           id="dag-run-input"
           value={runInput}
           onChange={(e) => onRunInputChange(e.target.value)}
-          placeholder="What should these agents analyze? (e.g. Track semiconductor tariffs and NVDA ripple effects)"
+          placeholder="Ask anything…"
           className="h-8 text-xs bg-[#0b0d12] min-w-0 flex-1"
         />
-        <span className="hidden xl:inline-flex items-center rounded-md border border-[#252b38] bg-[#171b24] px-2 py-1 text-[10px] font-mono text-zinc-400 shrink-0">
-          Ctrl+Enter to run
+        <span className="hidden xl:inline-flex items-center rounded-md border border-[#252b38] bg-[#171b24] px-2 py-1 text-[10px] font-mono text-zinc-500 shrink-0">
+          Ctrl+Enter
         </span>
       </div>
 
@@ -188,18 +188,6 @@ function DagCanvasInner({
                   pannable
                   zoomable
                 />
-              )}
-
-              {/* Subtle helper pill for first-time users (hidden when Inspector is open to prevent overlap) */}
-              {!selectedNode && (
-                <Panel
-                  position="top-left"
-                  className="!m-3 hidden xl:flex items-center gap-2 rounded-full border border-[#242a38] bg-[#12151c]/90 px-3 py-1 text-[11px] text-zinc-400 shadow-lg"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Click any step to edit · Drag dots to connect · Click{" "}
-                  <strong className="text-zinc-200 font-medium">Run</strong> to start
-                </Panel>
               )}
 
               <Panel

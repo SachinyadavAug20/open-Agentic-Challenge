@@ -141,18 +141,16 @@ export function SidebarControls({
         </Button>
       </div>
 
-      {/* 1. Start with a Goal (AI-first, crystal clear) */}
+      {/* 1. Goal */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-            1. Describe a goal
-          </span>
-        </div>
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+          Goal
+        </span>
         <Textarea
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           rows={2}
-          placeholder="Tell AI what you want to monitor or decide..."
+          placeholder="What should AI build?"
         />
         <div className="flex flex-wrap gap-1.5">
           {QUICK_GOALS.map((goal) => (
@@ -177,10 +175,10 @@ export function SidebarControls({
         </Button>
       </div>
 
-      {/* 2. Ready-to-run Examples */}
+      {/* 2. Templates */}
       <div className="space-y-1.5 pt-3 border-t border-[#202635]">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-          2. Or pick an example
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+          Templates
         </div>
         <div className="space-y-1.5">
           {templates.map((tpl) => {
@@ -221,7 +219,7 @@ export function SidebarControls({
       {/* 3. Optional customization (collapsed by default for minimal, calm UX) */}
       <details className="group mt-auto rounded-xl border border-[#232938] bg-[#161a24]/60">
         <summary className="cursor-pointer select-none px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 hover:text-zinc-200 flex items-center justify-between list-none">
-          <span>3. Customize workflow</span>
+          <span>Customize</span>
           <span className="text-[10px] text-zinc-500 group-open:rotate-180 transition-transform">
             ▾
           </span>
