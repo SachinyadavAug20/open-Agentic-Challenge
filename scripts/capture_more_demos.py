@@ -43,7 +43,7 @@ from enhance_demos import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 VID_DIR = ROOT / "docs" / "videos"
-PREVIEW_URL = "http://127.0.0.1:4176"
+PREVIEW_URL = "http://127.0.0.1:4176/#studio"
 FPS = 2
 
 

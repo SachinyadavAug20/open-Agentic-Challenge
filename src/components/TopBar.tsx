@@ -30,6 +30,8 @@ interface TopBarProps {
   onShare: () => Promise<boolean>;
   onRun: () => void;
   onCancelRun: () => void;
+  onGoHome?: () => void;
+  onOpenDocs?: () => void;
 }
 
 const MENU_ITEM_CLASS =
@@ -49,6 +51,8 @@ export function TopBar({
   onShare,
   onRun,
   onCancelRun,
+  onGoHome,
+  onOpenDocs,
 }: TopBarProps) {
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed">("idle");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -94,17 +98,36 @@ export function TopBar({
         >
           <Menu className="w-4 h-4" />
         </Button>
-        <div className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
+        <button
+          type="button"
+          onClick={onGoHome}
+          title="Back to Home"
+          className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 hover:bg-emerald-500/25 transition-colors cursor-pointer"
+        >
           <Globe className="w-4 h-4" />
-        </div>
+        </button>
         <div className="min-w-0">
-          <h1 className="text-[13px] sm:text-sm font-semibold tracking-tight text-zinc-100 truncate">
+          <button
+            type="button"
+            onClick={onGoHome}
+            className="text-left text-[13px] sm:text-sm font-semibold tracking-tight text-zinc-100 truncate hover:text-emerald-300 transition-colors cursor-pointer block"
+          >
             Open Agentic DAG Studio
-          </h1>
+          </button>
           <p className="hidden sm:block text-[11px] text-zinc-400 truncate">
             Visual AI workflow builder that runs right in your browser
           </p>
         </div>
+        {onOpenDocs && (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onOpenDocs}
+            className="hidden md:inline-flex shrink-0"
+          >
+            Docs
+          </Button>
+        )}
         <button
           type="button"
           onClick={onOpenByok}

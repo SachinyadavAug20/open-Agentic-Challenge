@@ -25,7 +25,7 @@ from playwright.sync_api import Page, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "videos"
-PREVIEW_URL = "http://127.0.0.1:4175"
+PREVIEW_URL = "http://127.0.0.1:4175/#studio"
 DEFAULT_MODEL = os.environ.get("OPENROUTER_MODEL", "openai/gpt-4o-mini")
 
 

@@ -6,13 +6,43 @@ import { DagCanvas } from "./components/DagCanvas";
 import { BottomDock } from "./components/BottomDock";
 import { ByokModal } from "./components/ByokModal";
 import { PeerExplorerModal } from "./components/PeerExplorerModal";
+import { HomeView } from "./components/HomeView";
+import { DocsView } from "./components/DocsView";
 import { useDagWorkspace } from "./hooks/useDagWorkspace";
 
+type AppRoute = "home" | "docs" | "studio";
+
+function readInitialRoute(): AppRoute {
+  if (typeof location === "undefined") return "home";
+  const hash = location.hash;
+  if (hash.startsWith("#ws=") || hash === "#studio") return "studio";
+  if (hash === "#docs") return "docs";
+  return "home";
+}
+
 export default function App() {
+  const [route, setRoute] = useState<AppRoute>(readInitialRoute);
   const [showByok, setShowByok] = useState(false);
   const [showPeerExplorer, setShowPeerExplorer] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const ws = useDagWorkspace();
+
+  const navigate = (next: AppRoute) => {
+    setRoute(next);
+    if (typeof window !== "undefined") {
+      const targetHash = next === "home" ? "" : `#${next}`;
+      window.history.replaceState(null, "", `${location.pathname}${location.search}${targetHash}`);
+      window.scrollTo({ top: 0 });
+    }
+  };
+
+  const openStudio = (templateId?: string) => {
+    if (templateId) {
+      const tpl = DAG_TEMPLATES.find((t) => t.id === templateId);
+      if (tpl) ws.handleSelectTemplate(tpl);
+    }
+    navigate("studio");
+  };
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -22,6 +52,35 @@ export default function App() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [sidebarOpen]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = location.hash;
+      if (hash === "#docs") setRoute("docs");
+      else if (hash === "#studio" || hash.startsWith("#ws=")) setRoute("studio");
+      else setRoute("home");
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  if (route === "home") {
+    return (
+      <HomeView
+        onOpenStudio={() => openStudio()}
+        onOpenDocs={() => navigate("docs")}
+      />
+    );
+  }
+
+  if (route === "docs") {
+    return (
+      <DocsView
+        onOpenStudio={openStudio}
+        onGoHome={() => navigate("home")}
+      />
+    );
+  }
 
   return (
     <div className="h-dvh min-h-0 flex flex-col overflow-hidden bg-[#0b0d12] text-zinc-100">
@@ -41,6 +100,8 @@ export default function App() {
         onShare={ws.handleShare}
         onRun={ws.handleRun}
         onCancelRun={ws.handleCancelRun}
+        onGoHome={() => navigate("home")}
+        onOpenDocs={() => navigate("docs")}
       />
 
       <div className="relative flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12">

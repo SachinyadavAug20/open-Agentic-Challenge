@@ -29,7 +29,7 @@ from capture_more_demos import Capturer, finalize_video  # noqa: E402
 from enhance_demos import HEIGHT, WIDTH, DemoSpec  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-PREVIEW_URL = "http://127.0.0.1:4177"
+PREVIEW_URL = "http://127.0.0.1:4177/#studio"
 
 
 def find_chromium() -> str | None:

@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "screenshots"
-PREVIEW_URL = "http://127.0.0.1:4173"
+PREVIEW_URL = "http://127.0.0.1:4173/#studio"
 
 
 def find_chromium() -> str | None:
