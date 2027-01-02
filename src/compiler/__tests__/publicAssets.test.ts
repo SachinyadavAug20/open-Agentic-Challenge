@@ -5,6 +5,7 @@ import causalWatcherRaw from "../../../public/networks/causal-watcher.network.js
 import priceTrackerRaw from "../../../public/networks/price-tracker.network.json?raw";
 import resourceOsRaw from "../../../public/networks/resource-os.network.json?raw";
 import vercelRaw from "../../../vercel.json?raw";
+import wellKnownManifestRaw from "../../../public/.well-known/agent-manifest.json?raw";
 import { parseNetworkJson } from "../parseDag";
 
 const AGGREGATED_NETWORK_FILES: Record<string, string> = {
@@ -54,7 +55,12 @@ describe("public Open Agentic Web assets", () => {
     const bySource = new Map(
       (config.headers ?? []).map((entry) => [entry.source, entry.headers])
     );
-    for (const source of ["/agent-manifest.json", "/networks/(.*)", "/runtime/(.*)"]) {
+    for (const source of [
+      "/agent-manifest.json",
+      "/.well-known/(.*)",
+      "/networks/(.*)",
+      "/runtime/(.*)",
+    ]) {
       const headers = bySource.get(source);
       expect(headers, `missing CORS headers for ${source}`).toBeDefined();
       expect(
@@ -63,5 +69,9 @@ describe("public Open Agentic Web assets", () => {
         )
       ).toBe(true);
     }
+  });
+
+  it(".well-known/agent-manifest.json stays in sync with /agent-manifest.json", () => {
+    expect(JSON.parse(wellKnownManifestRaw)).toEqual(JSON.parse(manifestRaw));
   });
 });

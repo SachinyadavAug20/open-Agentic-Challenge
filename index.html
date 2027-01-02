@@ -3,9 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Open Agentic DAG Studio</title>
+    <title>Open Agentic DAG Studio — Browser-Native AI Workflow Builder</title>
+    <meta
+      name="description"
+      content="Visual browser-native AI workflow builder and Open Agentic Web runtime. Design, run, share, and publish multi-agent DAGs with zero backend servers."
+    />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta property="og:title" content="Open Agentic DAG Studio" />
+    <meta
+      property="og:description"
+      content="Build, execute, share, and publish Open Agentic Web multi-agent workflows directly in your browser with BYOK support."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="agent-manifest" type="application/json" href="/agent-manifest.json" />
+    <link
+      rel="alternate"
+      type="application/json"
+      href="/.well-known/agent-manifest.json"
+      title="Open Agentic Web Manifest"
+    />
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased">
+  <body class="bg-[#0b0d12] text-zinc-100 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
