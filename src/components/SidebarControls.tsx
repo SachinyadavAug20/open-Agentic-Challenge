@@ -218,91 +218,98 @@ export function SidebarControls({
         </div>
       </div>
 
-      {/* 3. Building Blocks (Click OR Drag!) */}
-      <div className="space-y-1.5 pt-3 border-t border-[#202635]">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-            3. Add steps
+      {/* 3. Optional customization (collapsed by default for minimal, calm UX) */}
+      <details className="group mt-auto rounded-xl border border-[#232938] bg-[#161a24]/60">
+        <summary className="cursor-pointer select-none px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 hover:text-zinc-200 flex items-center justify-between list-none">
+          <span>3. Customize workflow</span>
+          <span className="text-[10px] text-zinc-500 group-open:rotate-180 transition-transform">
+            ▾
           </span>
-          <label className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-emerald-300 cursor-pointer transition-colors">
-            <Upload className="w-3 h-3" />
-            Import JSON
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json"
-              className="hidden"
-              title="Import a network bundle or workspace snapshot"
-              onChange={(e) => handleFileImport(e.target.files?.[0])}
-            />
-          </label>
-        </div>
-        <p className="text-[10px] text-zinc-500">Click to add instantly, or drag onto the canvas.</p>
-        {importMessage && (
-          <p
-            role="status"
-            className={`text-[11px] font-mono break-words rounded-md px-2 py-1 border ${
-              importMessage.ok
-                ? "text-emerald-300 bg-emerald-500/10 border-emerald-500/30"
-                : "text-rose-300 bg-rose-500/10 border-rose-500/30"
-            }`}
-          >
-            {importMessage.text}
-          </p>
-        )}
-        <div className="grid grid-cols-2 gap-1.5">
-          {PALETTE_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.kind}
-                type="button"
-                draggable
-                onDragStart={(e) => handleDragStart(e, item.kind, item.label)}
-                onClick={() => onAddNode?.(item.kind, item.label)}
-                className="group flex items-center gap-1.5 px-2 py-1.5 min-w-0 rounded-lg border border-[#232938] bg-[#161a24] hover:border-emerald-500/50 hover:bg-[#1a1f2b] cursor-pointer active:scale-[0.98] text-left transition-all"
-                title={`Click or drag to add ${item.label}`}
+        </summary>
+        <div className="space-y-3 px-3 pb-3 pt-1 border-t border-[#202635]">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-medium text-zinc-300">Add steps</span>
+              <label className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-emerald-300 cursor-pointer transition-colors">
+                <Upload className="w-3 h-3" />
+                Import JSON
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".json"
+                  className="hidden"
+                  title="Import a network bundle or workspace snapshot"
+                  onChange={(e) => handleFileImport(e.target.files?.[0])}
+                />
+              </label>
+            </div>
+            <p className="text-[10px] text-zinc-500">Click to add, or drag onto canvas.</p>
+            {importMessage && (
+              <p
+                role="status"
+                className={`text-[11px] font-mono break-words rounded-md px-2 py-1 border ${
+                  importMessage.ok
+                    ? "text-emerald-300 bg-emerald-500/10 border-emerald-500/30"
+                    : "text-rose-300 bg-rose-500/10 border-rose-500/30"
+                }`}
               >
-                <Icon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-300 shrink-0" />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[11px] font-medium text-zinc-200">
-                    {item.label}
-                  </span>
-                </span>
-                <Plus className="w-3 h-3 text-zinc-600 group-hover:text-emerald-400 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                {importMessage.text}
+              </p>
+            )}
+            <div className="grid grid-cols-2 gap-1.5">
+              {PALETTE_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.kind}
+                    type="button"
+                    draggable
+                    onDragStart={(e) => handleDragStart(e, item.kind, item.label)}
+                    onClick={() => onAddNode?.(item.kind, item.label)}
+                    className="group/btn flex items-center gap-1.5 px-2 py-1.5 min-w-0 rounded-lg border border-[#232938] bg-[#12151c] hover:border-emerald-500/50 hover:bg-[#1a1f2b] cursor-pointer active:scale-[0.98] text-left transition-all"
+                    title={`Click or drag to add ${item.label}`}
+                  >
+                    <Icon className="w-3.5 h-3.5 text-zinc-400 group-hover/btn:text-emerald-300 shrink-0" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[11px] font-medium text-zinc-200">
+                        {item.label}
+                      </span>
+                    </span>
+                    <Plus className="w-3 h-3 text-zinc-600 group-hover/btn:text-emerald-400 shrink-0 opacity-0 group-hover/btn:opacity-100 transition-opacity" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-      {/* 4. External Agentic Website */}
-      <div className="space-y-1.5 mt-auto pt-3 border-t border-[#202635]">
-        <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-          Connect peer site
-        </label>
-        <div className="flex gap-1.5">
-          <Input
-            value={peerUrl}
-            onChange={(e) => setPeerUrl(e.target.value)}
-            placeholder="https://site.com/agent-manifest.json"
-            className="font-mono text-[11px] min-w-0"
-          />
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={() => {
-              if (!peerUrl.trim()) return;
-              onAddPeerSite(peerUrl.trim());
-              setPeerUrl("");
-            }}
-            title="Add Peer Agentic Node"
-            aria-label="Add Peer Agentic Node"
-          >
-            <Globe className="w-3.5 h-3.5 text-fuchsia-400" />
-          </Button>
+          <div className="space-y-1.5 pt-2.5 border-t border-[#202635]">
+            <label className="block text-[11px] font-medium text-zinc-300">
+              Connect peer site
+            </label>
+            <div className="flex gap-1.5">
+              <Input
+                value={peerUrl}
+                onChange={(e) => setPeerUrl(e.target.value)}
+                placeholder="https://site.com/agent-manifest.json"
+                className="font-mono text-[11px] min-w-0"
+              />
+              <Button
+                variant="secondary"
+                size="icon"
+                onClick={() => {
+                  if (!peerUrl.trim()) return;
+                  onAddPeerSite(peerUrl.trim());
+                  setPeerUrl("");
+                }}
+                title="Add Peer Agentic Node"
+                aria-label="Add Peer Agentic Node"
+              >
+                <Globe className="w-3.5 h-3.5 text-fuchsia-400" />
+              </Button>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
     </aside>
   );
 }
