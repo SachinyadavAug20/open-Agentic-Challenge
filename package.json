@@ -14,7 +14,8 @@
     "docs:usecases": "uv run --with playwright python3 scripts/capture_usecase_videos.py",
     "docs:enhance": "uv run --with pillow python3 scripts/enhance_demos.py",
     "docs:more": "uv run --with playwright --with pillow python3 scripts/capture_more_demos.py",
-    "docs:quickstart": "uv run --with playwright --with pillow python3 scripts/capture_quickstart.py"
+    "docs:quickstart": "uv run --with playwright --with pillow python3 scripts/capture_quickstart.py",
+    "docs:tour": "uv run --with playwright --with pillow python3 scripts/capture_home_tour.py"
   },
   "dependencies": {
     "@xyflow/react": "^12.4.2",

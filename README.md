@@ -3,7 +3,9 @@
 
 > Built for the **Open Agentic Web Challenge** — uniting **ResourceOS** (decentralised resource-provider coordination) and **Causal Market & Price Intelligence** inside a single, browser-native visual DAG studio.
 
-![Open Agentic DAG Studio — Causal Watcher Executed](docs/screenshots/01-causal-watcher-executed.png)
+![Open Agentic Studio — Home, Docs Live Simulation & Tool Tour](docs/videos/00-home-docs-and-tool-tour.gif)
+
+<sub>Full MP4: [`docs/videos/00-home-docs-and-tool-tour.mp4`](docs/videos/00-home-docs-and-tool-tour.mp4) · Home screenshot: [`docs/screenshots/00-home-page.png`](docs/screenshots/00-home-page.png) · Docs simulation: [`docs/screenshots/00-docs-simulation.png`](docs/screenshots/00-docs-simulation.png) · Mobile: [`docs/screenshots/00-home-mobile.png`](docs/screenshots/00-home-mobile.png)</sub>
 
 ---
 
@@ -257,6 +259,6 @@ npm run docs:screenshots
 # 6. Capture headless walkthrough MP4 video (requires system ffmpeg)
 npm run docs:video
 
-# 7. Capture 3 live real-world OpenRouter use-case MP4 videos (key read from env only)
-OPENROUTER_API_KEY=sk-or-... npm run docs:usecases
+# 8. Capture Home -> Docs Live Simulation -> Tool tour (00 + mobile Home)
+npm run docs:tour
 ```

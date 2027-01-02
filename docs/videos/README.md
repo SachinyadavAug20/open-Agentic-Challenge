@@ -2,6 +2,10 @@
 
 All demos are generated headlessly via Playwright + Pillow + system `ffmpeg` against the production Vite preview build (`npm run build`). Every demo includes a studio-matched **hook intro card**, **timed step captions**, a **progress bar**, and an **outcome takeaway card**. Animated GIFs are full native **1280×720**, 256-color, zero-dither for crisp UI text and instant inline playback on GitHub.
 
+## Flagship Tour: Home → Docs Live Simulation → Tool
+![Home, Docs Live Simulation and Tool Tour](00-home-docs-and-tool-tour.gif)
+- MP4: [00-home-docs-and-tool-tour.mp4](00-home-docs-and-tool-tour.mp4)
+
 ## 0. Quick Start & Share Link (Latest Decluttered Studio)
 ![Quick Start and Share Link](07-quick-start-and-share-link.gif)
 - MP4: [07-quick-start-and-share-link.mp4](07-quick-start-and-share-link.mp4)
@@ -51,4 +55,7 @@ npm run docs:more
 
 # Quick Start hero demo (07 — latest decluttered UI & #ws= share link)
 npm run docs:quickstart
+
+# Flagship Home -> Docs Live Simulation -> Tool tour (00 + mobile Home)
+npm run docs:tour
 ```
