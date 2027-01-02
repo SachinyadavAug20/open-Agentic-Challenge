@@ -10,7 +10,7 @@ describe("byok", () => {
       model: "local-simulator",
     };
     const out = await callByokChat(demo, "Analyze impact", "NVDA earnings");
-    expect(out).toContain("[Demo Mode]");
+    expect(out).toContain("[Local Sandbox]");
     expect(out).toContain("NVDA earnings");
   });
 

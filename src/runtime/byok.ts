@@ -30,8 +30,8 @@ const SESSION_KEY_STORAGE = "open_agentic_dag_byok_session_key_v1";
 export const PROVIDER_DEFAULTS: Record<ByokProvider, { baseUrl: string; model: string; label: string }> = {
   demo: {
     baseUrl: "",
-    model: "local-simulator",
-    label: "Demo Simulator (No Key Required)",
+    model: "local-sandbox",
+    label: "Local Sandbox (No Key)",
   },
   nvidia: {
     baseUrl: "https://integrate.api.nvidia.com/v1",
@@ -203,7 +203,7 @@ export async function callByokChatWithUsage(
 ): Promise<ChatResult> {
   if (config.provider === "demo") {
     return {
-      content: `[Demo Mode] Processed "${userPrompt.slice(0, 80)}" using node instructions: ${systemPrompt}`,
+      content: `[Local Sandbox] Processed "${userPrompt.slice(0, 80)}" using node instructions: ${systemPrompt}`,
     };
   }
 

@@ -465,7 +465,7 @@ ${rawText.slice(0, 1500)}
 ${upstream}` : ""].filter(Boolean).join("\n\n");
       const produceOnce = async (promptText) => {
         if (!byokConfig || byokConfig.provider === "demo" || !byokConfig.baseUrl) {
-          return { text: `[Demo Runtime] ${agentId}: ${agent.instructions}` };
+          return { text: `[Local Sandbox] ${agentId}: ${agent.instructions}` };
         }
         const config = {
           provider: byokConfig.provider ?? "openai",

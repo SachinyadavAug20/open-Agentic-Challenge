@@ -437,7 +437,7 @@ export async function runAgentNetwork(
       completionTokens?: number;
     }> => {
       if (!byokConfig || byokConfig.provider === "demo" || !byokConfig.baseUrl) {
-        return { text: `[Demo Runtime] ${agentId}: ${agent.instructions}` };
+        return { text: `[Local Sandbox] ${agentId}: ${agent.instructions}` };
       }
       const config: ByokConfig = {
         provider: byokConfig.provider ?? "openai",
