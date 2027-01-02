@@ -90,7 +90,7 @@ export function NodeInspectorPanel({
             placeholder="https://api.coingecko.com/api/v3/..."
             className="font-mono"
           />
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
               onClick={() =>
@@ -99,7 +99,7 @@ export function NodeInspectorPanel({
                     "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd",
                 })
               }
-              className="px-1.5 py-0.5 rounded-sm bg-zinc-800 hover:bg-zinc-700 text-[10px] text-cyan-300 cursor-pointer"
+              className="px-2 py-0.5 rounded-full border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-[10px] text-sky-300 cursor-pointer transition-colors"
             >
               CoinGecko BTC/ETH
             </button>
@@ -110,7 +110,7 @@ export function NodeInspectorPanel({
                   dataUrl: "https://hacker-news.firebaseio.com/v0/topstories.json",
                 })
               }
-              className="px-1.5 py-0.5 rounded-sm bg-zinc-800 hover:bg-zinc-700 text-[10px] text-cyan-300 cursor-pointer"
+              className="px-2 py-0.5 rounded-full border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-[10px] text-sky-300 cursor-pointer transition-colors"
             >
               HackerNews IDs
             </button>
@@ -131,114 +131,23 @@ export function NodeInspectorPanel({
       )}
 
       {node.data.kind === "gate" && (
-        <div className="space-y-1.5 rounded-sm border-2 border-rose-500/40 bg-rose-950/20 p-2.5">
-          <label className="flex items-start gap-2 text-zinc-200 cursor-pointer">
+        <div className="space-y-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3">
+          <label className="flex items-start gap-2.5 text-zinc-100 cursor-pointer">
             <input
               type="checkbox"
-              className="mt-0.5 accent-rose-400"
+              className="mt-0.5 accent-emerald-400"
               checked={node.data.gateApproved === true}
               onChange={(e) => updateData({ gateApproved: e.target.checked })}
             />
             <span>
               <span className="font-semibold">Approved</span>
-              <span className="block text-[11px] text-zinc-400">
-                When unchecked, execution stops at this gate and downstream nodes are skipped.
+              <span className="block text-[11px] text-zinc-300/80 mt-0.5">
+                Pause execution here until checked.
               </span>
             </span>
           </label>
         </div>
       )}
-
-      <div className="space-y-2 rounded-sm border border-zinc-700 bg-[#121215] p-2.5">
-        <div className="text-[11px] font-semibold text-zinc-200">LLM Tuning (optional)</div>
-        <div>
-          <label className="block text-zinc-300 font-medium mb-1">
-            Model Override
-          </label>
-          <Input
-            value={node.data.modelOverride ?? ""}
-            onChange={(e) => updateData({ modelOverride: e.target.value || undefined })}
-            placeholder="Use global BYOK model"
-            className="font-mono text-[11px]"
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <label className="block text-zinc-300 font-medium mb-1">Temperature</label>
-            <Input
-              type="number"
-              min={0}
-              max={2}
-              step={0.1}
-              value={node.data.temperature ?? ""}
-              placeholder="0.3"
-              onChange={(e) => {
-                if (e.target.value === "") {
-                  updateData({ temperature: undefined });
-                  return;
-                }
-                const parsed = Number.parseFloat(e.target.value);
-                updateData({
-                  temperature: Number.isFinite(parsed)
-                    ? Math.min(2, Math.max(0, parsed))
-                    : undefined,
-                });
-              }}
-            />
-          </div>
-          <div>
-            <label className="block text-zinc-300 font-medium mb-1">Max Tokens</label>
-            <Input
-              type="number"
-              min={1}
-              max={32768}
-              step={1}
-              value={node.data.maxTokens ?? ""}
-              placeholder="Provider default"
-              onChange={(e) => {
-                if (e.target.value === "") {
-                  updateData({ maxTokens: undefined });
-                  return;
-                }
-                const parsed = Number.parseInt(e.target.value, 10);
-                updateData({
-                  maxTokens: Number.isFinite(parsed)
-                    ? Math.min(32768, Math.max(1, parsed))
-                    : undefined,
-                });
-              }}
-            />
-          </div>
-        </div>
-        <p className="text-[10px] text-zinc-500">
-          Overrides the global model and request parameters for this node only; cost estimates
-          use the overridden model.
-        </p>
-      </div>
-
-      <div>
-        <label className="block text-zinc-300 font-medium mb-1">
-          Retries on transient failure (0–3)
-        </label>
-        <Input
-          type="number"
-          min={0}
-          max={3}
-          value={node.data.retries ?? 0}
-          onChange={(e) => {
-            const parsed = Number.parseInt(e.target.value, 10);
-            updateData({
-              retries: Number.isFinite(parsed)
-                ? Math.min(3, Math.max(0, parsed))
-                : 0,
-            });
-          }}
-        />
-        <p className="text-[11px] text-zinc-400 mt-1">
-          Retries timeouts, network errors, HTTP 429, and 5xx responses with backoff. 4xx
-          auth/validation errors and approval gate blocks are never retried.
-        </p>
-      </div>
 
       {node.data.kind === "loop" && (
         <div>
@@ -259,16 +168,106 @@ export function NodeInspectorPanel({
               });
             }}
           />
-          <p className="text-[11px] text-zinc-400 mt-1">
-            Repeats this step with feedback from the previous iteration; stops early when output stabilizes.
+          <p className="text-[10px] text-zinc-500 mt-1">
+            Repeats until output stabilizes or max passes reached.
           </p>
         </div>
       )}
 
+      <details className="group rounded-xl border border-[#232938] bg-[#0e1118]">
+        <summary className="cursor-pointer select-none px-3 py-2 text-[11px] font-medium text-zinc-300 hover:text-zinc-100 flex items-center justify-between list-none">
+          <span>Advanced tuning (optional)</span>
+          <span className="text-[10px] text-zinc-500 group-open:rotate-180 transition-transform">
+            ▾
+          </span>
+        </summary>
+        <div className="space-y-2.5 px-3 pb-3 pt-1 border-t border-[#1e2433]">
+          <div>
+            <label className="block text-zinc-300 font-medium mb-1">Model Override</label>
+            <Input
+              value={node.data.modelOverride ?? ""}
+              onChange={(e) => updateData({ modelOverride: e.target.value || undefined })}
+              placeholder="Use global BYOK model"
+              className="font-mono text-[11px]"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="block text-zinc-300 font-medium mb-1">Temperature</label>
+              <Input
+                type="number"
+                min={0}
+                max={2}
+                step={0.1}
+                value={node.data.temperature ?? ""}
+                placeholder="0.3"
+                onChange={(e) => {
+                  if (e.target.value === "") {
+                    updateData({ temperature: undefined });
+                    return;
+                  }
+                  const parsed = Number.parseFloat(e.target.value);
+                  updateData({
+                    temperature: Number.isFinite(parsed)
+                      ? Math.min(2, Math.max(0, parsed))
+                      : undefined,
+                  });
+                }}
+              />
+            </div>
+            <div>
+              <label className="block text-zinc-300 font-medium mb-1">Max Tokens</label>
+              <Input
+                type="number"
+                min={1}
+                max={32768}
+                step={1}
+                value={node.data.maxTokens ?? ""}
+                placeholder="Default"
+                onChange={(e) => {
+                  if (e.target.value === "") {
+                    updateData({ maxTokens: undefined });
+                    return;
+                  }
+                  const parsed = Number.parseInt(e.target.value, 10);
+                  updateData({
+                    maxTokens: Number.isFinite(parsed)
+                      ? Math.min(32768, Math.max(1, parsed))
+                      : undefined,
+                  });
+                }}
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-zinc-300 font-medium mb-1">
+              Retries on failure (0–3)
+            </label>
+            <Input
+              type="number"
+              min={0}
+              max={3}
+              value={node.data.retries ?? 0}
+              onChange={(e) => {
+                const parsed = Number.parseInt(e.target.value, 10);
+                updateData({
+                  retries: Number.isFinite(parsed)
+                    ? Math.min(3, Math.max(0, parsed))
+                    : 0,
+                });
+              }}
+            />
+            <p className="text-[10px] text-zinc-500 mt-1">
+              Retries timeouts, network errors, HTTP 429 &amp; 5xx only.
+            </p>
+          </div>
+        </div>
+      </details>
+
       {node.data.lastOutput && (
         <div>
           <label className="block text-zinc-300 font-medium mb-1">Last Output</label>
-          <div className="rounded-sm bg-[#121215] border-2 border-zinc-700 p-2 text-[11px] text-zinc-300 max-h-32 overflow-y-auto whitespace-pre-wrap">
+          <div className="rounded-lg bg-[#0e1118] border border-[#232938] p-2.5 text-[11px] text-zinc-300 max-h-28 overflow-y-auto whitespace-pre-wrap">
             {node.data.lastOutput}
           </div>
         </div>

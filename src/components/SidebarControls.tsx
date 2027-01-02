@@ -124,7 +124,7 @@ export function SidebarControls({
     <aside
       id="workflow-sidebar"
       aria-label="Workflow builder"
-      className={`fixed inset-y-0 left-0 z-50 w-80 max-w-[86vw] border-r border-[#202635] bg-[#12151c] p-4 flex flex-col gap-5 overflow-y-auto transition-transform duration-200 ease-out lg:static lg:z-auto lg:col-span-3 lg:w-auto lg:max-w-none lg:translate-x-0 lg:shadow-none ${
+      className={`fixed inset-y-0 left-0 z-50 w-80 max-w-[86vw] border-r border-[#202635] bg-[#12151c] p-3.5 flex flex-col gap-3.5 overflow-y-auto transition-transform duration-200 ease-out lg:static lg:z-auto lg:col-span-3 lg:w-auto lg:max-w-none lg:translate-x-0 lg:shadow-none ${
         open ? "translate-x-0 shadow-2xl" : "-translate-x-full"
       }`}
     >
@@ -178,7 +178,7 @@ export function SidebarControls({
       </div>
 
       {/* 2. Ready-to-run Examples */}
-      <div className="space-y-2 pt-4 border-t border-[#202635]">
+      <div className="space-y-1.5 pt-3 border-t border-[#202635]">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
           2. Or pick an example
         </div>
@@ -191,7 +191,7 @@ export function SidebarControls({
                 key={tpl.id}
                 type="button"
                 onClick={() => onSelectTemplate(tpl)}
-                className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
+                className={`w-full text-left p-2 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
                   active
                     ? "border-emerald-500/60 bg-emerald-500/10 shadow-sm"
                     : "border-[#232938] bg-[#161a24] hover:border-[#343d52] hover:bg-[#1a1f2b]"
@@ -219,7 +219,7 @@ export function SidebarControls({
       </div>
 
       {/* 3. Building Blocks (Click OR Drag!) */}
-      <div className="space-y-2 pt-4 border-t border-[#202635]">
+      <div className="space-y-1.5 pt-3 border-t border-[#202635]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
             3. Add steps
@@ -260,7 +260,7 @@ export function SidebarControls({
                 draggable
                 onDragStart={(e) => handleDragStart(e, item.kind, item.label)}
                 onClick={() => onAddNode?.(item.kind, item.label)}
-                className="group flex items-center gap-2 px-2.5 py-2 min-w-0 rounded-lg border border-[#232938] bg-[#161a24] hover:border-emerald-500/50 hover:bg-[#1a1f2b] cursor-pointer active:scale-[0.98] text-left transition-all"
+                className="group flex items-center gap-1.5 px-2 py-1.5 min-w-0 rounded-lg border border-[#232938] bg-[#161a24] hover:border-emerald-500/50 hover:bg-[#1a1f2b] cursor-pointer active:scale-[0.98] text-left transition-all"
                 title={`Click or drag to add ${item.label}`}
               >
                 <Icon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-300 shrink-0" />
@@ -277,7 +277,7 @@ export function SidebarControls({
       </div>
 
       {/* 4. External Agentic Website */}
-      <div className="space-y-1.5 mt-auto pt-4 border-t border-[#202635]">
+      <div className="space-y-1.5 mt-auto pt-3 border-t border-[#202635]">
         <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
           Connect peer site
         </label>
