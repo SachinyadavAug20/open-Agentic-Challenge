@@ -134,7 +134,9 @@ export function DocsView({ onOpenStudio, onGoHome }: DocsViewProps) {
     });
   };
 
-  const allDone = scenario.steps.every((s) => stepStates[s.id] === "done");
+  const doneCount = scenario.steps.filter((s) => stepStates[s.id] === "done").length;
+  const simProgress = scenario.steps.length ? Math.round((doneCount / scenario.steps.length) * 100) : 0;
+  const allDone = doneCount === scenario.steps.length && scenario.steps.length > 0;
 
   return (
     <div className="min-h-dvh bg-[#0b0d12] text-zinc-100 flex flex-col">
@@ -228,6 +230,13 @@ export function DocsView({ onOpenStudio, onGoHome }: DocsViewProps) {
             </div>
           </div>
 
+          <div className="h-1 w-full rounded-full bg-[#1a2030] overflow-hidden">
+            <div
+              className="h-full bg-emerald-400 transition-all duration-300 ease-out"
+              style={{ width: `${simProgress}%` }}
+            />
+          </div>
+
           <div className={`grid grid-cols-1 gap-2.5 ${scenario.steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
             {scenario.steps.map((step) => {
               const Icon = step.icon;
@@ -285,7 +294,7 @@ export function DocsView({ onOpenStudio, onGoHome }: DocsViewProps) {
           <h2 className="text-base font-bold text-zinc-50">Flow</h2>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {FLOW.map((s) => (
-              <div key={s.num} className="rounded-xl border border-[#202635] bg-[#12151c] p-3 space-y-1">
+              <div key={s.num} className="rounded-xl border border-[#202635] bg-[#12151c] p-3 space-y-1 transition-colors hover:border-emerald-500/35">
                 <div className="text-[10px] font-mono text-emerald-400">{s.num}</div>
                 <div className="text-xs font-semibold text-zinc-100">{s.title}</div>
                 <p className="text-[11px] text-zinc-400">{s.desc}</p>
@@ -301,7 +310,7 @@ export function DocsView({ onOpenStudio, onGoHome }: DocsViewProps) {
             {BLOCKS.map((b) => {
               const Icon = b.icon;
               return (
-                <div key={b.label} className="rounded-xl border border-[#202635] bg-[#12151c] p-3 flex items-start gap-2.5">
+                <div key={b.label} className="rounded-xl border border-[#202635] bg-[#12151c] p-3 flex items-start gap-2.5 transition-colors hover:border-[#343d52]">
                   <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${b.color}`} />
                   <div>
                     <div className="text-xs font-semibold text-zinc-100">{b.label}</div>

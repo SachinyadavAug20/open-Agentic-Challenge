@@ -26,8 +26,25 @@ const HIGHLIGHTS = [
 
 export function HomeView({ onOpenStudio, onOpenDocs }: HomeViewProps) {
   return (
-    <div className="min-h-dvh bg-[#0b0d12] text-zinc-100 flex flex-col">
-      <header className="w-full max-w-5xl mx-auto px-5 py-5 flex items-center justify-between">
+    <div className="relative min-h-dvh bg-[#0b0d12] text-zinc-100 flex flex-col overflow-x-hidden">
+      {/* Subtle studio dot grid + emerald ambient spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-45"
+        style={{
+          backgroundImage: "radial-gradient(#242b3b 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] max-w-[100vw] h-[420px] rounded-full blur-[120px] opacity-20"
+        style={{
+          background: "radial-gradient(circle, #10b981 0%, transparent 70%)",
+        }}
+      />
+
+      <header className="relative z-10 w-full max-w-5xl mx-auto px-5 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="h-8 w-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400">
             <Globe className="w-4 h-4" />
@@ -46,7 +63,7 @@ export function HomeView({ onOpenStudio, onOpenDocs }: HomeViewProps) {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center px-5 py-12 text-center">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-12 text-center">
         <div className="max-w-2xl space-y-5">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-zinc-50">
             AI agent workflows{" "}
@@ -82,7 +99,7 @@ export function HomeView({ onOpenStudio, onOpenDocs }: HomeViewProps) {
             return (
               <div
                 key={item.title}
-                className="rounded-xl border border-[#202635] bg-[#12151c] p-4 flex items-start gap-3"
+                className="rounded-xl border border-[#202635] bg-[#12151c]/90 backdrop-blur-sm p-4 flex items-start gap-3 transition-colors hover:border-emerald-500/35"
               >
                 <div className="h-8 w-8 shrink-0 rounded-lg bg-[#181d28] border border-[#283042] flex items-center justify-center text-emerald-400">
                   <Icon className="w-4 h-4" />
@@ -97,7 +114,7 @@ export function HomeView({ onOpenStudio, onOpenDocs }: HomeViewProps) {
         </section>
       </main>
 
-      <footer className="w-full max-w-5xl mx-auto px-5 py-5 border-t border-[#181d28] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+      <footer className="relative z-10 w-full max-w-5xl mx-auto px-5 py-5 border-t border-[#181d28] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
         <span>Open source</span>
         <div className="flex items-center gap-4">
           <a href="/agent-manifest.json" target="_blank" rel="noreferrer" className="hover:text-emerald-300">
