@@ -3,3 +3,4 @@ dist/
 .env
 .env.local
 .DS_Store
+rust/dag-engine/target/

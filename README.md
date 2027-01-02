@@ -235,6 +235,7 @@ Templates, node inspector, BYOK settings (Mozilla Otari & NVIDIA NIM) & mobile r
 - **Network Definitions:** [`public/networks/`](public/networks/) (`causal-watcher.network.json`, `resource-os.network.json`, `price-tracker.network.json`)
 - **Browser Runtime:** [`public/runtime/browser-runtime.js`](public/runtime/browser-runtime.js) (exposes `window.OpenAgenticRuntime.runAgentNetwork`; generated from [`src/runtime/networkRuntime.ts`](src/runtime/networkRuntime.ts) via `npm run build:runtime`)
 - **BYOK Support:** [`src/runtime/byok.ts`](src/runtime/byok.ts) + CORS proxy ([`vite.config.ts`](vite.config.ts) & [`api/nvidia/[...path].ts`](api/nvidia/%5B...path%5D.ts))
+- **Bonus Rust DAG Engine CLI (Optional):** [`rust/dag-engine/`](rust/dag-engine/) — zero-dependency Rust validator, topological scheduler, critical-path analyzer & 10k-node benchmark CLI for `.network.json` specs (decoupled from `npm run build` so Vercel stays zero-config Vite)
 
 ---
 
