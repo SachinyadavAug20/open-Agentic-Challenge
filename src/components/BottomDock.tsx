@@ -209,55 +209,55 @@ export function BottomDock({
             </div>
           ) : (
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-mono text-zinc-500">
-                Export the latest run for audits or bug reports
-              </span>
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="font-mono"
-                  disabled={logs.length === 0}
-                  onClick={() => {
-                    const report = buildRunReport({
-                      dagId,
-                      dagName,
-                      nodes,
-                      logs,
-                      model,
-                      runInput,
-                    });
-                    onDownloadJson(`${dagId}.run-report.json`, report);
-                  }}
-                >
-                  Run Report .json
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="font-mono"
-                  disabled={logs.length === 0}
-                  onClick={() => {
-                    const report = buildRunReport({
-                      dagId,
-                      dagName,
-                      nodes,
-                      logs,
-                      model,
-                      runInput,
-                    });
-                    onDownloadText(
-                      `${dagId}.run-report.md`,
-                      formatRunReportMarkdown(report),
-                      "text/markdown"
-                    );
-                  }}
-                >
-                  Run Report .md
-                </Button>
+            {logs.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-mono text-zinc-500">
+                  Export the latest run for audits or bug reports
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="font-mono"
+                    onClick={() => {
+                      const report = buildRunReport({
+                        dagId,
+                        dagName,
+                        nodes,
+                        logs,
+                        model,
+                        runInput,
+                      });
+                      onDownloadJson(`${dagId}.run-report.json`, report);
+                    }}
+                  >
+                    Run Report .json
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="font-mono"
+                    onClick={() => {
+                      const report = buildRunReport({
+                        dagId,
+                        dagName,
+                        nodes,
+                        logs,
+                        model,
+                        runInput,
+                      });
+                      onDownloadText(
+                        `${dagId}.run-report.md`,
+                        formatRunReportMarkdown(report),
+                        "text/markdown"
+                      );
+                    }}
+                  >
+                    Run Report .md
+                  </Button>
+                </div>
               </div>
-            </div>
+            )}
             <CausalSummaryView logs={logs} isRunning={isRunning} />
           </div>
           )

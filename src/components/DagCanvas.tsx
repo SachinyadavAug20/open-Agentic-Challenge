@@ -172,7 +172,7 @@ function DagCanvasInner({
               snapGrid={[16, 16]}
               deleteKeyCode={["Backspace", "Delete"]}
               fitView
-              fitViewOptions={{ padding: 0.24, maxZoom: 1 }}
+              fitViewOptions={{ padding: 0.28, maxZoom: 1 }}
               colorMode="dark"
             >
               <Background variant={BackgroundVariant.Dots} gap={20} size={1.25} color="#242a38" />
@@ -180,21 +180,27 @@ function DagCanvasInner({
               {showMiniMap && (
                 <MiniMap
                   position="bottom-right"
-                  style={{ width: 140, height: 86 }}
+                  style={{ width: 148, height: 92 }}
                   nodeColor="#10b981"
-                  maskColor="rgba(11, 13, 18, 0.8)"
+                  nodeStrokeColor="#6ee7b7"
+                  nodeStrokeWidth={2}
+                  maskColor="rgba(11, 13, 18, 0.45)"
+                  pannable
+                  zoomable
                 />
               )}
 
-              {/* Subtle helper pill for first-time users */}
-              <Panel
-                position="top-left"
-                className="!m-3 hidden md:flex items-center gap-2 rounded-full border border-[#242a38] bg-[#12151c]/90 px-3 py-1 text-[11px] text-zinc-400 shadow-lg"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Click any step to edit · Drag dots to connect · Click{" "}
-                <strong className="text-zinc-200 font-medium">Run</strong> to start
-              </Panel>
+              {/* Subtle helper pill for first-time users (hidden when Inspector is open to prevent overlap) */}
+              {!selectedNode && (
+                <Panel
+                  position="top-left"
+                  className="!m-3 hidden xl:flex items-center gap-2 rounded-full border border-[#242a38] bg-[#12151c]/90 px-3 py-1 text-[11px] text-zinc-400 shadow-lg"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  Click any step to edit · Drag dots to connect · Click{" "}
+                  <strong className="text-zinc-200 font-medium">Run</strong> to start
+                </Panel>
+              )}
 
               <Panel
                 position="top-right"

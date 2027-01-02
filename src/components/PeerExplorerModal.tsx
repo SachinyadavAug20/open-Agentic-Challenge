@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Globe, Play, Download, RefreshCw } from "lucide-react";
 import type { ByokConfig } from "../runtime/byok";
 import type { AgentManifest, NetworkRunResult } from "../runtime/networkRuntime";
@@ -43,6 +43,13 @@ export function PeerExplorerModal({
     diff: DagDiff;
   } | null>(null);
   const [liveStream, setLiveStream] = useState<{ agentId: string; text: string } | null>(null);
+  const previewRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (preview) {
+      previewRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [preview]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -280,7 +287,10 @@ export function PeerExplorerModal({
         )}
 
         {preview && (
-          <div className="rounded-sm border-2 border-cyan-700 bg-[#121215] p-3 space-y-2">
+          <div
+            ref={previewRef}
+            className="rounded-xl border border-sky-500/45 bg-[#0e1118] p-3.5 space-y-2.5"
+          >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <div className="text-xs font-semibold text-cyan-200">
