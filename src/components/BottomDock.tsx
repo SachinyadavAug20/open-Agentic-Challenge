@@ -282,7 +282,7 @@ export function BottomDock({
                   </span>
                 ))}
                 {validation.warnings.map((warn, i) => (
-                  <span key={i} className="text-fuchsia-400 text-[11px]">
+                  <span key={i} className="text-amber-300 text-[11px]">
                     {warn}
                   </span>
                 ))}
@@ -314,46 +314,46 @@ export function BottomDock({
                 </Button>
               </div>
             </div>
-            <pre className="font-mono text-[11px] text-zinc-300 whitespace-pre-wrap break-words overflow-x-auto">
+            <pre className="rounded-xl border border-[#232938] bg-[#0e1118] p-3 font-mono text-[11px] text-zinc-300 whitespace-pre-wrap break-words overflow-x-auto">
               {JSON.stringify(compiled, null, 2)}
             </pre>
           </div>
         ) : (
           <div className="space-y-3 font-mono text-[11px]">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="px-1.5 py-0.5 rounded-sm border border-slate-700 bg-slate-900 text-slate-300">
+              <span className="px-2 py-0.5 rounded-full border border-[#262d3d] bg-[#171b24] text-zinc-300">
                 {diagnostics.summary.nodeCount} nodes
               </span>
-              <span className="px-1.5 py-0.5 rounded-sm border border-slate-700 bg-slate-900 text-slate-300">
+              <span className="px-2 py-0.5 rounded-full border border-[#262d3d] bg-[#171b24] text-zinc-300">
                 {diagnostics.summary.edgeCount} edges
               </span>
-              <span className="px-1.5 py-0.5 rounded-sm border border-slate-700 bg-slate-900 text-slate-300">
+              <span className="px-2 py-0.5 rounded-full border border-[#262d3d] bg-[#171b24] text-zinc-300">
                 {diagnostics.summary.rootCount} root{diagnostics.summary.rootCount === 1 ? "" : "s"}
               </span>
-              <span className="px-1.5 py-0.5 rounded-sm border border-slate-700 bg-slate-900 text-slate-300">
+              <span className="px-2 py-0.5 rounded-full border border-[#262d3d] bg-[#171b24] text-zinc-300">
                 {diagnostics.summary.sinkCount} sink{diagnostics.summary.sinkCount === 1 ? "" : "s"}
               </span>
-              <span className="px-1.5 py-0.5 rounded-sm border border-slate-700 bg-slate-900 text-slate-300">
+              <span className="px-2 py-0.5 rounded-full border border-[#262d3d] bg-[#171b24] text-zinc-300">
                 max depth {diagnostics.summary.maxDepth}
               </span>
               <span
                 title="Worst-case LLM calls with loop iterations and retries, excluding subtrees blocked by unapproved gates"
-                className="px-1.5 py-0.5 rounded-sm border border-cyan-700 bg-cyan-950/50 text-cyan-300"
+                className="px-2 py-0.5 rounded-full border border-sky-500/35 bg-sky-500/10 text-sky-300"
               >
                 ≤ {diagnostics.summary.estimatedLlmCalls} LLM calls
               </span>
               {diagnostics.errors > 0 && (
-                <span className="px-1.5 py-0.5 rounded-sm border border-rose-700 bg-rose-950/60 text-rose-300">
+                <span className="px-2 py-0.5 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-300">
                   {diagnostics.errors} error{diagnostics.errors === 1 ? "" : "s"}
                 </span>
               )}
               {diagnostics.warnings > 0 && (
-                <span className="px-1.5 py-0.5 rounded-sm border border-amber-700 bg-amber-950/60 text-amber-300">
+                <span className="px-2 py-0.5 rounded-full border border-amber-500/35 bg-amber-500/10 text-amber-300">
                   {diagnostics.warnings} warning{diagnostics.warnings === 1 ? "" : "s"}
                 </span>
               )}
               {diagnostics.infos > 0 && (
-                <span className="px-1.5 py-0.5 rounded-sm border border-slate-700 bg-slate-900 text-slate-400">
+                <span className="px-2 py-0.5 rounded-full border border-[#262d3d] bg-[#171b24] text-zinc-400">
                   {diagnostics.infos} info
                 </span>
               )}
