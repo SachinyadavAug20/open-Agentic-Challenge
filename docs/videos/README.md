@@ -2,6 +2,10 @@
 
 All demos are generated headlessly via Playwright + Pillow + system `ffmpeg` against the production Vite preview build (`npm run build`). Every demo includes a studio-matched **hook intro card**, **timed step captions**, a **progress bar**, and an **outcome takeaway card**. Animated GIFs are full native **1280×720**, 256-color, zero-dither for crisp UI text and instant inline playback on GitHub.
 
+## 0. Quick Start & Share Link (Latest Decluttered Studio)
+![Quick Start and Share Link](07-quick-start-and-share-link.gif)
+- MP4: [07-quick-start-and-share-link.mp4](07-quick-start-and-share-link.mp4)
+
 ## 1. Live Causal Market Analysis (OpenRouter `openai/gpt-4o-mini`)
 ![Live Causal Market Analysis](01-live-causal-market-analysis.gif)
 - MP4: [01-live-causal-market-analysis.mp4](01-live-causal-market-analysis.mp4)
@@ -44,4 +48,7 @@ npm run docs:enhance
 
 # Detailed feature demos (04, 05, 06 — no API key required)
 npm run docs:more
+
+# Quick Start hero demo (07 — latest decluttered UI & #ws= share link)
+npm run docs:quickstart
 ```

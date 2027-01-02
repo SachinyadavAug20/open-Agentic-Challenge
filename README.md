@@ -168,6 +168,15 @@ sequenceDiagram
 
 ### Live Real-World Demo GIFs (Auto-Playable on GitHub)
 
+> Ready-to-paste hackathon description & < 2-min video script: [`docs/DEVPOST_SUBMISSION.md`](docs/DEVPOST_SUBMISSION.md)
+
+#### 0. Quick Start & Share Link (Latest Decluttered Studio)
+1-click execution, clean Edit Step panel with collapsible Advanced tuning, and instant `#ws=` share links.
+
+![Quick Start and Share Link](docs/videos/07-quick-start-and-share-link.gif)
+
+<sub>Full MP4: [`docs/videos/07-quick-start-and-share-link.mp4`](docs/videos/07-quick-start-and-share-link.mp4)</sub>
+
 #### 1. Live Causal Market Analysis (`OpenRouter openai/gpt-4o-mini`)
 Semiconductor export restrictions analyzed across 4 streaming AI stages with token/cost tracking, Airflow Run Grid & Diagnostics.
 
